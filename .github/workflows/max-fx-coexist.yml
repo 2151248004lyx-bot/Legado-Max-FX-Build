@@ -3,7 +3,7 @@ name: Max FX Coexist Test Build
 on:
   push:
     branches:
-      - feat/max-pagefx
+      - main
   workflow_dispatch:
 
 permissions:
