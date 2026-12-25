@@ -1530,6 +1530,11 @@ class ReadBookActivity :
         }
     }
 
+    fun refreshPageEffect() {
+        binding.readView.refreshPageEffect()
+        ReadBookConfig.save()
+    }
+
     override fun notifyBookChanged() {
         bookChanged = true
         if (!ReadBook.inBookshelf) {

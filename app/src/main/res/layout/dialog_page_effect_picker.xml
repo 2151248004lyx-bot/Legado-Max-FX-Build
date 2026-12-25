@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="4dp" android:paddingTop="2dp" android:paddingBottom="4dp">
+    <LinearLayout android:id="@+id/ll_effect_grid_slot" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+    <TextView android:id="@+id/tv_picker_color_label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="0dp" android:layout_marginTop="8dp" android:layout_marginBottom="4dp" android:alpha="0.65" android:text="@string/effect_color_label" android:textSize="12sp" android:gravity="center" />
+    <android.widget.GridLayout android:id="@+id/grid_effect_dots" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="12dp" android:columnCount="8" />
+</LinearLayout>

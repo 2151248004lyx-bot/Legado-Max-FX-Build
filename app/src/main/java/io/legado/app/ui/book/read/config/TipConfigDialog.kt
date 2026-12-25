@@ -3,6 +3,7 @@ package io.legado.app.ui.book.read.config
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
+import android.widget.RadioButton
 import android.widget.TextView
 import androidx.core.view.indices
 import androidx.core.view.isVisible
@@ -19,6 +20,7 @@ import io.legado.app.help.config.ReadTipConfig
 import io.legado.app.help.config.ReaderInfoTemplate
 import io.legado.app.lib.dialogs.alert
 import io.legado.app.lib.dialogs.selector
+import io.legado.app.ui.widget.PillStyle
 import io.legado.app.utils.checkByIndex
 import io.legado.app.utils.dpToPx
 import io.legado.app.utils.getCompatColor
@@ -62,6 +64,7 @@ class TipConfigDialog : BaseDialogFragment(R.layout.dialog_tip_config) {
             ReadBookConfig.titleMode = 0
         }
         binding.rgTitleMode.checkByIndex(ReadBookConfig.titleMode)
+        refreshTitleModePills()
         binding.dsbTitleSize.progress = ReadBookConfig.titleSize
         binding.dsbTitleTop.progress = ReadBookConfig.titleTopSpacing
         binding.dsbTitleBottom.progress = ReadBookConfig.titleBottomSpacing
@@ -96,6 +99,12 @@ class TipConfigDialog : BaseDialogFragment(R.layout.dialog_tip_config) {
         }
     }
 
+    private fun refreshTitleModePills() = binding.run {
+        for (i in 0 until rgTitleMode.childCount) {
+            (rgTitleMode[i] as? RadioButton)?.let { PillStyle.applyRadio(it, it.isChecked) }
+        }
+    }
+
     private fun upTvTipColor() {
         val tipColorNames = ReadTipConfig.tipColorNames
         val tipColor = ReadTipConfig.tipColor
@@ -118,6 +127,7 @@ class TipConfigDialog : BaseDialogFragment(R.layout.dialog_tip_config) {
     private fun initEvent() = binding.run {
         rgTitleMode.setOnCheckedChangeListener { _, checkedId ->
             ReadBookConfig.titleMode = rgTitleMode.getIndexById(checkedId)
+            refreshTitleModePills()
             postEvent(EventBus.UP_CONFIG, arrayListOf(5))
         }
         dsbTitleSize.onChanged = {
@@ -134,7 +144,7 @@ class TipConfigDialog : BaseDialogFragment(R.layout.dialog_tip_config) {
         }
         llTitleSplitMode.setOnClickListener {
             val modes = resources.getStringArray(R.array.title_split_modes)
-            context?.selector(items = modes.toList()) { _, i ->
+            context?.selector(title = null, items = modes.toList(), selectedIndex = ReadBookConfig.titleSplitMode.coerceIn(0, modes.lastIndex)) { _, i ->
                 ReadBookConfig.titleSplitMode = i
                 upTitleSplitView()
                 postEvent(EventBus.UP_CONFIG, arrayListOf(5))
@@ -155,7 +165,7 @@ class TipConfigDialog : BaseDialogFragment(R.layout.dialog_tip_config) {
         }
         llHeaderShow.setOnClickListener {
             val headerModes = ReadTipConfig.getHeaderModes(requireContext())
-            context?.selector(items = headerModes.values.toList()) { _, i ->
+            context?.selector(title = null, items = headerModes.values.toList(), selectedIndex = headerModes.keys.toList().indexOf(ReadTipConfig.headerMode).coerceAtLeast(0)) { _, i ->
                 ReadTipConfig.headerMode = headerModes.keys.toList()[i]
                 tvHeaderShow.text = headerModes[ReadTipConfig.headerMode]
                 postEvent(EventBus.UP_CONFIG, arrayListOf(2))
@@ -163,7 +173,7 @@ class TipConfigDialog : BaseDialogFragment(R.layout.dialog_tip_config) {
         }
         llFooterShow.setOnClickListener {
             val footerModes = ReadTipConfig.getFooterModes(requireContext())
-            context?.selector(items = footerModes.values.toList()) { _, i ->
+            context?.selector(title = null, items = footerModes.values.toList(), selectedIndex = footerModes.keys.toList().indexOf(ReadTipConfig.footerMode).coerceAtLeast(0)) { _, i ->
                 ReadTipConfig.footerMode = footerModes.keys.toList()[i]
                 tvFooterShow.text = footerModes[ReadTipConfig.footerMode]
                 postEvent(EventBus.UP_CONFIG, arrayListOf(2))

@@ -17,6 +17,7 @@ import io.legado.app.data.entities.BookSourcePart
 import io.legado.app.databinding.DialogSearchScopeBinding
 import io.legado.app.databinding.ItemCheckBoxBinding
 import io.legado.app.lib.theme.primaryColor
+import io.legado.app.ui.widget.PillStyle
 import io.legado.app.utils.applyTint
 import io.legado.app.utils.flowWithLifecycleAndDatabaseChange
 import io.legado.app.utils.setLayout
@@ -81,7 +82,9 @@ class SearchScopeDialog : BaseDialogFragment(R.layout.dialog_search_scope) {
     }
 
     private fun initOtherView() {
+        PillStyle.refreshGroup(binding.rgScope, minWidthDp = 80, padHDp = 20)
         binding.rgScope.setOnCheckedChangeListener { _, checkedId ->
+            PillStyle.refreshGroup(binding.rgScope, minWidthDp = 80, padHDp = 20)
             binding.toolBar.menu.findItem(R.id.menu_screen)?.isVisible = checkedId == R.id.rb_source
             updateSelectAllText()
             upData()

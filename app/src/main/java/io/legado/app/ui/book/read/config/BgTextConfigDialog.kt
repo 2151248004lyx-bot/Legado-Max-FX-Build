@@ -314,7 +314,7 @@ class BgTextConfigDialog : BaseDialogFragment(R.layout.dialog_read_bg_text) {
                 postEvent(EventBus.UP_CONFIG, arrayListOf(1, 2, 12, 5))
                 dismissAllowingStateLoss()
             } else {
-                toastOnUi("数量已是最少,不能删除.")
+                toastOnUi("至少保留 1 个背景样式，最后这个删了就没有背景可用了")
             }
         }
         binding.sbBgAlpha.setOnSeekBarChangeListener(object : SeekBarChangeListener {

@@ -37,9 +37,7 @@ abstract class PageDelegate(protected val readView: ReadView) {
     protected var viewWidth: Int = readView.width
     protected var viewHeight: Int = readView.height
 
-    protected val scroller: Scroller by lazy {
-        Scroller(readView.context, LinearInterpolator())
-    }
+    protected var scroller: Scroller = Scroller(readView.context, LinearInterpolator())
 
     private val snackBar: Snackbar by lazy {
         Snackbar.make(readView, "", Snackbar.LENGTH_SHORT)
@@ -82,7 +80,7 @@ abstract class PageDelegate(protected val readView: ReadView) {
         readView.invalidate()
     }
 
-    protected fun stopScroll() {
+    protected open fun stopScroll() {
         isStarted = false
         readView.post {
             isMoved = false
@@ -126,7 +124,10 @@ abstract class PageDelegate(protected val readView: ReadView) {
      * 比触摸翻页更快，适合快速阅读场景
      */
     open fun keyTurnPage(direction: PageDirection) {
-        if (isRunning) return
+        // 连按翻页键不吞键：若动画正在进行，先结清当前方向再翻下一页
+        if (isRunning && mDirection != PageDirection.NONE && !isCancel) {
+            readView.fillPage(mDirection)
+        }
         val animSpeed = AppConfig.keyPageAnimSpeed
         when (direction) {
             PageDirection.NEXT -> nextPageByAnim(animSpeed)
@@ -145,10 +146,16 @@ abstract class PageDelegate(protected val readView: ReadView) {
      */
     abstract fun onTouch(event: MotionEvent)
 
+    /** 是否使用新版跟手+速度判定手势（覆盖、滑动、特效翻页开启） */
+    open val isFluidTouch: Boolean get() = false
+
+    /** 动画运行时能否跳过底层真实子 View 绘制（必须保证代理自己铺满整屏才能开） */
+    open fun canSkipChildrenDraw(): Boolean = false
+
     /**
      * 按下
      */
-    fun onDown() {
+    open fun onDown() {
         //是否移动
         isMoved = false
         //是否存在下一章

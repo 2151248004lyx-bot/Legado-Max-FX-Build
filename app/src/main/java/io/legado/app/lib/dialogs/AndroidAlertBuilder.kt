@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.DialogInterface
 import android.graphics.drawable.Drawable
 import android.os.Build
+import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
 import androidx.appcompat.app.AlertDialog
@@ -24,6 +25,24 @@ internal class AndroidAlertBuilder(override val ctx: Context) : AlertBuilder<Ale
     private var positiveConfig: ButtonConfig? = null
     private var negativeConfig: ButtonConfig? = null
     private var neutralConfig: ButtonConfig? = null
+    private var onDialogReady: ((AlertDialog) -> Unit)? = null
+
+    /**
+     * 短文本选项改用 MD3 圆润胶囊网格选择窗；长句说明、单项或墨水屏模式保持原列表样式。
+     */
+    private fun tryPillItems(labels: List<String>, onPick: (DialogInterface, Int) -> Unit): Boolean {
+        if (AppConfig.isEInkMode || labels.size < 2 || labels.maxOf { it.length } > 8) return false
+        var dialogRef: AlertDialog? = null
+        onDialogReady = { dialogRef = it }
+        val view = io.legado.app.ui.widget.PillStyle.buildSelectorGrid(ctx, labels) { index ->
+            val d = dialogRef ?: return@buildSelectorGrid
+            onPick(d, index)
+            // 先让选中态绘制出来，再关闭弹窗
+            d.post { if (d.isShowing) d.dismiss() }
+        }
+        builder.setView(view)
+        return true
+    }
 
     override fun setTitle(title: CharSequence) {
         builder.setTitle(title)
@@ -145,6 +164,8 @@ internal class AndroidAlertBuilder(override val ctx: Context) : AlertBuilder<Ale
         items: List<CharSequence>,
         onItemSelected: (dialog: DialogInterface, index: Int) -> Unit,
     ) {
+        val labels = items.map { it.toString() }
+        if (tryPillItems(labels) { dialog, index -> onItemSelected(dialog, index) }) return
         builder.setItems(Array(items.size) { i -> items[i].toString() }) { dialog, which ->
             onItemSelected(dialog, which)
         }
@@ -154,6 +175,8 @@ internal class AndroidAlertBuilder(override val ctx: Context) : AlertBuilder<Ale
         items: List<T>,
         onItemSelected: (dialog: DialogInterface, item: T, index: Int) -> Unit,
     ) {
+        val labels = items.map { it.toString() }
+        if (tryPillItems(labels) { dialog, index -> onItemSelected(dialog, items[index], index) }) return
         builder.setItems(Array(items.size) { i -> items[i].toString() }) { dialog, which ->
             onItemSelected(dialog, items[which], which)
         }
@@ -174,6 +197,19 @@ internal class AndroidAlertBuilder(override val ctx: Context) : AlertBuilder<Ale
         checkedItem: Int,
         onClick: ((dialog: DialogInterface, which: Int) -> Unit)?,
     ) {
+        if (onClick != null && !AppConfig.isEInkMode && items.size >= 2 && items.maxOf { it.length } <= 8) {
+            var dialogRef: AlertDialog? = null
+            val view = io.legado.app.ui.widget.PillStyle.buildSelectorGrid(
+                ctx, items.toList(), selectedIndex = checkedItem
+            ) { index ->
+                val d = dialogRef ?: return@buildSelectorGrid
+                onClick(d, index)
+                d.post { if (d.isShowing) d.dismiss() }
+            }
+            onDialogReady = { dialogRef = it }
+            builder.setView(view)
+            return
+        }
         builder.setSingleChoiceItems(items, checkedItem) { dialog, which ->
             onClick?.invoke(dialog, which)
         }
@@ -182,7 +218,9 @@ internal class AndroidAlertBuilder(override val ctx: Context) : AlertBuilder<Ale
     override fun build(): AlertDialog {
         applyButtons()
         val dialog = builder.create()
+        onDialogReady?.invoke(dialog)
         fixDialogWindowCompat(dialog)
+        dialog.setOnShowListener { centerDialogTitle(dialog) }
         if (AppConfig.isEInkMode) {
             dialog.window?.run {
                 val attr = attributes
@@ -200,7 +238,9 @@ internal class AndroidAlertBuilder(override val ctx: Context) : AlertBuilder<Ale
     override fun show(): AlertDialog {
         applyButtons()
         val dialog = builder.show().applyTint()
+        onDialogReady?.invoke(dialog)
         fixDialogWindowCompat(dialog)
+        centerDialogTitle(dialog)
         if (AppConfig.isEInkMode) {
             dialog.window?.run {
                 val attr = attributes
@@ -218,6 +258,16 @@ internal class AndroidAlertBuilder(override val ctx: Context) : AlertBuilder<Ale
     private fun applyEInkRootLayer(dialog: DialogInterface) {
         val window = (dialog as? Dialog)?.window ?: return
         EInkRender.applyRootLayer(window.findViewById(android.R.id.content))
+    }
+
+    /** 弹窗标题统一水平居中 */
+    private fun centerDialogTitle(dialog: AlertDialog) {
+        dialog.findViewById<android.widget.TextView>(androidx.appcompat.R.id.alertTitle)?.let { tv ->
+            tv.gravity = Gravity.CENTER
+            val lp = tv.layoutParams
+            lp.width = android.view.ViewGroup.LayoutParams.MATCH_PARENT
+            tv.layoutParams = lp
+        }
     }
 
     /**

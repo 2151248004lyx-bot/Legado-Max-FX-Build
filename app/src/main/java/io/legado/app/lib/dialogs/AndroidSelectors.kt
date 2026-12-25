@@ -88,3 +88,27 @@ fun <T> Context.selector(
         show()
     }
 }
+
+
+/** 带当前选中高亮的胶囊/单选选择弹窗 */
+fun Context.selector(
+    title: CharSequence? = null,
+    items: List<CharSequence>,
+    selectedIndex: Int,
+    onClick: (DialogInterface, Int) -> Unit
+) {
+    with(AndroidAlertBuilder(this)) {
+        if (title != null) setTitle(title)
+        singleChoiceItems(Array(items.size) { items[it].toString() }, selectedIndex, onClick)
+        show()
+    }
+}
+
+fun Context.selector(
+    titleSource: Int,
+    items: List<CharSequence>,
+    selectedIndex: Int,
+    onClick: (DialogInterface, Int) -> Unit
+) = selector(ctxString(titleSource), items, selectedIndex, onClick)
+
+private fun Context.ctxString(resId: Int): String = getString(resId)

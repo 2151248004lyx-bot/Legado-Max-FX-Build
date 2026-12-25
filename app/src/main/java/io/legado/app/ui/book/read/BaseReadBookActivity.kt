@@ -396,9 +396,15 @@ abstract class BaseReadBookActivity : VMBaseActivity<ActivityBookReadBinding, Re
         items.add(getString(R.string.page_anim_simulation))
         items.add(getString(R.string.page_anim_scroll))
         items.add(getString(R.string.page_anim_none))
-        selector(R.string.page_anim, items) { _, i ->
+        items.add(getString(R.string.page_anim_effect))
+        selector(R.string.page_anim, items, (ReadBook.pageAnim() + 1).coerceIn(0, items.lastIndex)) { _, i ->
             ReadBook.book?.setPageAnim(i - 1)
             success()
+            if (i - 1 == io.legado.app.constant.PageAnim.effectPageAnim) {
+                io.legado.app.ui.book.read.page.effect.PageEffectPicker.show(this) {
+                    (this as? ReadBookActivity)?.refreshPageEffect()
+                }
+            }
         }
     }
 

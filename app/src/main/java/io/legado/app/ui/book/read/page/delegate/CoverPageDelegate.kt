@@ -9,6 +9,8 @@ import io.legado.app.ui.book.read.page.entities.PageDirection
 import io.legado.app.utils.screenshot
 
 class CoverPageDelegate(readView: ReadView) : HorizontalPageDelegate(readView) {
+    override val fluidTouch: Boolean get() = true
+
     private val shadowDrawableR: GradientDrawable
 
     init {
@@ -91,6 +93,10 @@ class CoverPageDelegate(readView: ReadView) : HorizontalPageDelegate(readView) {
     }
 
     override fun onAnimStart(animationSpeed: Int) {
+        if (fluidTouch) {
+            startFluidAnim(animationSpeed, 0.9f)
+            return
+        }
         val distanceX: Float
         when (mDirection) {
             PageDirection.NEXT -> distanceX =

@@ -169,7 +169,14 @@ android {
             if (resolvedReleaseStoreFile != null) {
                 signingConfig = signingConfigs.myConfig
             }
-            applicationIdSuffix = '.release'
+            if (project.hasProperty('fxCoexist')) {
+                // 共存测试包：独立包名 io.legado.app.yuedu.fxtest，固定仓库自带 legado.jks 签名，
+                // 桌面名称显示「阅读」，以后同签名同包名可直接覆盖测试包
+                applicationIdSuffix = '.fxtest'
+                manifestPlaceholders.put("app_name", "阅读 Plus")
+            } else {
+                applicationIdSuffix = '.release'
+            }
 
             minifyEnabled = true
             shrinkResources = true

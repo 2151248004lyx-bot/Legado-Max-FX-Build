@@ -50,7 +50,9 @@ object ReadBookConfig {
     var durConfig
         get() = getConfig(styleSelect)
         set(value) {
-            configList[styleSelect] = value
+            if (configList.isNotEmpty()) {
+                configList[styleSelect.coerceIn(0, configList.lastIndex)] = value
+            }
             if (shareLayout) {
                 shareConfig = value
             }
@@ -77,8 +79,9 @@ object ReadBookConfig {
 
     @Synchronized
     fun getConfig(index: Int): Config {
-        if (configList.size < 5) {
-            resetAll()
+        // 允许用户删到只剩一个样式，不再因少于 5 个重置回出厂配置
+        if (configList.isEmpty()) {
+            configList.add(Config())
         }
         return configList.getOrNull(index) ?: configList[0]
     }
@@ -94,7 +97,7 @@ object ReadBookConfig {
                 AppLog.put("读取排版配置文件出错", e)
             }
         }
-        (configs ?: DefaultData.readConfigs).let {
+        (configs?.takeIf { it.isNotEmpty() } ?: DefaultData.readConfigs).let {
             configList.clear()
             configList.addAll(it)
         }
@@ -166,18 +169,19 @@ object ReadBookConfig {
     }
 
     fun deleteDur(): Boolean {
-        if (configList.size > 5) {
-            val removeIndex = styleSelect
-            configList.removeAt(removeIndex)
-            if (removeIndex <= readStyleSelect) {
-                readStyleSelect -= 1
-            }
-            if (removeIndex <= comicStyleSelect) {
-                comicStyleSelect -= 1
-            }
-            return true
+        if (configList.size <= 1) return false
+        val removeIndex = styleSelect.coerceIn(0, configList.lastIndex)
+        configList.removeAt(removeIndex)
+        if (removeIndex <= readStyleSelect) {
+            readStyleSelect -= 1
         }
-        return false
+        if (removeIndex <= comicStyleSelect) {
+            comicStyleSelect -= 1
+        }
+        readStyleSelect = readStyleSelect.coerceIn(0, configList.lastIndex)
+        comicStyleSelect = comicStyleSelect.coerceIn(0, configList.lastIndex)
+        save()
+        return true
     }
 
     fun clearBgAndCache() {
@@ -197,14 +201,6 @@ object ReadBookConfig {
         FileUtils.delete(appCtx.externalCache.getFile("readConfig"))
         val configZipPath = FileUtils.getPath(appCtx.externalCache, "readConfig.zip")
         FileUtils.delete(configZipPath)
-    }
-
-    private fun resetAll() {
-        DefaultData.readConfigs.let {
-            configList.clear()
-            configList.addAll(it)
-            save()
-        }
     }
 
     // 配置写入读取
@@ -274,6 +270,32 @@ object ReadBookConfig {
         get() = config.curPageAnim()
         set(@PageAnim.Anim value) {
             config.setCurPageAnim(value)
+        }
+
+    var pageEffect: Int
+        get() = config.pageEffect
+        set(value) {
+            config.pageEffect = value
+        }
+
+    /** 翻页特效的着色（边界处的墨色/雾色） */
+    var pageEffectColor: Int
+        get() = config.pageEffectColor.takeIf { it != 0 } ?: 0xFFB4402C.toInt()
+        set(value) {
+            config.pageEffectColor = value
+        }
+
+    var pageEffectCustomDuration: Boolean
+        get() = config.pageEffectCustomDuration
+        set(value) {
+            config.pageEffectCustomDuration = value
+        }
+
+    /** 翻页特效时长倍率，1.0 为标准时长 */
+    var pageEffectDuration: Float
+        get() = config.pageEffectDuration.takeIf { it > 0f } ?: 1.0f
+        set(value) {
+            config.pageEffectDuration = value
         }
 
     var textFont: String
@@ -743,6 +765,10 @@ object ReadBookConfig {
         var headerFontSize: Int = 12,
         /** 页脚字体大小(sp) */
         var footerFontSize: Int = 12,
+        var pageEffect: Int = 4,//翻页特效序号
+        var pageEffectColor: Int = 0xFFB4402C.toInt(),//翻页特效着色
+        var pageEffectCustomDuration: Boolean = false,//翻页特效时长手动调节开关
+        var pageEffectDuration: Float = 1.0f,//翻页特效时长倍率
     ) {
 
         @Transient

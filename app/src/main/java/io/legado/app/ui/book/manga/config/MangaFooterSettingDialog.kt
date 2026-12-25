@@ -9,6 +9,7 @@ import io.legado.app.base.BaseDialogFragment
 import io.legado.app.constant.EventBus
 import io.legado.app.databinding.DialogMangaFooterSettingBinding
 import io.legado.app.help.config.AppConfig
+import io.legado.app.ui.widget.PillStyle
 import io.legado.app.ui.widget.ReaderInfoBarView
 import io.legado.app.utils.GSON
 import io.legado.app.utils.fromJsonObject
@@ -84,7 +85,9 @@ class MangaFooterSettingDialog : BaseDialogFragment(R.layout.dialog_manga_footer
             }
         }
         binding.rgFooterOrientation.check(if (config.footerOrientation == ReaderInfoBarView.ALIGN_CENTER) R.id.rb_center else R.id.rb_left)
+        PillStyle.refreshGroup(binding.rgFooterOrientation, minWidthDp = 80)
         binding.rgFooterOrientation.setOnCheckedChangeListener { _, checkedId ->
+            PillStyle.refreshGroup(binding.rgFooterOrientation, minWidthDp = 80)
             when (checkedId) {
                 R.id.rb_left -> {
                     config.footerOrientation = ReaderInfoBarView.ALIGN_LEFT
@@ -98,7 +101,9 @@ class MangaFooterSettingDialog : BaseDialogFragment(R.layout.dialog_manga_footer
         }
 
         binding.rgFooter.check(if (config.hideFooter) R.id.rb_hide else R.id.rb_show)
+        PillStyle.refreshGroup(binding.rgFooter, minWidthDp = 80)
         binding.rgFooter.setOnCheckedChangeListener { _, checkedId ->
+            PillStyle.refreshGroup(binding.rgFooter, minWidthDp = 80)
             when (checkedId) {
                 R.id.rb_show -> {
                     config.hideFooter = false

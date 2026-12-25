@@ -1,12 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <!--App-->
     <string name="app_name">阅读</string>
     <string name="app_name_a">阅读A</string>
     <string name="receiving_shared_label">阅读·搜索</string>
     <string name="receiving_shared_import_label">阅读·导入</string>
     <string name="tip_perm_request_storage">阅读需要访问存储卡权限，请前往“设置”—“应用权限”，打开所需权限</string>
-
-    <!--Other-->
     <string name="menu_backup">Home</string>
     <string name="menu_restore">恢复</string>
     <string name="menu_import_old">导入阅读数据</string>
@@ -18,18 +16,15 @@
     <string name="menu_import_github">导入 Github 数据</string>
     <string name="menu_replace_rule">净化替换</string>
     <string name="menu_send">发送</string>
-
     <string name="dialog_title">提示</string>
     <string name="dialog_cancel">取消</string>
     <string name="dialog_confirm">确定</string>
     <string name="dialog_setting">去设置</string>
     <string name="tip_cannot_jump_setting_page">无法跳转至设置界面</string>
-
     <string name="manual_input">手动输入</string>
     <string name="enter_directory_path">请输入目录路径</string>
     <string name="invalid_directory">目录路径无效</string>
     <string name="empty_directory_input">目录路径不能为空</string>
-
     <string name="dynamic_click_retry">点击重试</string>
     <string name="dynamic_loading">正在加载</string>
     <string name="draw">提醒</string>
@@ -230,7 +225,7 @@
     <string name="volume_key_page">音量键翻页</string>
     <string name="mouse_wheel_page">鼠标滚轮翻页</string>
     <string name="click_turn_page">点击翻页</string>
-    <string name="page_anim">翻页动画</string>
+    <string name="page_anim">翻页</string>
     <string name="book_page_anim">翻页动画（本书）</string>
     <string name="keep_light">屏幕超时</string>
     <string name="back">返回</string>
@@ -295,7 +290,7 @@
     <string name="copy">复制</string>
     <string name="download_all">一键缓存</string>
     <string name="content_sl">这是一段测试文字\n\u3000\u3000只是让你看看效果的</string>
-    <string name="text_bg_style">文字颜色和背景（长按自定义）</string>
+    <string name="text_bg_style">样式</string>
     <string name="immersion_status_bar">沉浸式状态栏</string>
     <string name="un_download">还剩 %d 章未下载</string>
     <string name="long_click_input_color">长按输入颜色值</string>
@@ -436,8 +431,6 @@
     <string name="source_no_login">当前源没有配置登陆地址</string>
     <string name="no_prev_page">没有上一页</string>
     <string name="no_next_page">没有下一页</string>
-
-    <!-- source start-->
     <string name="source_name">源名称（sourceName）</string>
     <string name="source_url">源 URL（sourceUrl）</string>
     <string name="source_group">源分组（sourceGroup）</string>
@@ -487,7 +480,6 @@
     <string name="rule_replace_regex">替换规则（replaceRegex）</string>
     <string name="rule_source_regex">资源正则（sourceRegex）</string>
     <string name="rule_pay_action">购买操作（payAction）</string>
-
     <string name="source_icon">图标（sourceIcon）</string>
     <string name="r_articles">列表规则（ruleArticles）</string>
     <string name="r_next">列表下一页规则（ruleNextArticles）</string>
@@ -504,9 +496,6 @@
     <string name="check_key_word">校验关键字（checkKeyWord）</string>
     <string name="rule_actions">操作（actions）</string>
     <string name="rule_is_pay">购买标识（isPay）</string>
-    <!-- source end-->
-
-    <!--error string start-->
     <string name="error_no_source">没有源</string>
     <string name="error_get_book_info">书籍信息获取失败</string>
     <string name="error_get_content">内容获取失败</string>
@@ -520,8 +509,6 @@
     <string name="net_error_10001">没有网络</string>
     <string name="net_error_10002">网络连接超时</string>
     <string name="net_error_10003">数据解析失败</string>
-    <!--error string end-->
-
     <string name="source_http_header">请求头（header）</string>
     <string name="debug_source">调试源</string>
     <string name="stop_debug">停止调试</string>
@@ -592,14 +579,12 @@
     <string name="on_change_source">正在换源请等待…</string>
     <string name="chapter_list_empty">目录列表为空</string>
     <string name="text_letter_spacing">字距</string>
-
     <string name="source_tab_base">基本</string>
     <string name="source_tab_search">搜索</string>
     <string name="source_tab_find">发现</string>
     <string name="source_tab_info">详情</string>
     <string name="source_tab_toc">目录</string>
     <string name="source_tab_content">正文</string>
-
     <string name="e_ink_mode">E-Ink 模式</string>
     <string name="e_ink_mode_detail">去除动画，优化电纸书使用体验</string>
     <string name="web_menu">Web 服务</string>
@@ -650,8 +635,6 @@
     <string name="select_image_failed">选择图片失败</string>
     <string name="group_manage">分组管理</string>
     <string name="group_select">分组选择</string>
-
-    <!-- Bookshelf tag management -->
     <string name="bookshelf_tag_manage">管理标签</string>
     <string name="bookshelf_tag_none">未设置标签</string>
     <string name="bookshelf_tag_add_title">添加标签</string>
@@ -683,8 +666,6 @@
     <string name="bookshelf_tag_rename_scope">在所有分组中重命名"%1$s"</string>
     <string name="bookshelf_tag_rename_label">标签名</string>
     <string name="bookshelf_tag_all">全部</string>
-
-    <!-- 智能标签 -->
     <string name="smart_tag_manage">智能标签管理</string>
     <string name="smart_tag_enable">智能标签</string>
     <string name="smart_tag_enable_summary">根据书籍类型、阅读进度、章节数量和更新状态自动匹配标签</string>
@@ -721,7 +702,6 @@
     <string name="smart_tag_rule_has_update_desc">最近一次检查发现新章节</string>
     <string name="smart_tag_rule_cannot_update">不可更新</string>
     <string name="smart_tag_rule_cannot_update_desc">已关闭自动更新</string>
-
     <string name="show_bookshelf_tag_bar">显示标签栏</string>
     <string name="group_edit">编辑分组</string>
     <string name="move_to_group">移入分组</string>
@@ -871,7 +851,7 @@
     <string name="footer_font_size">字体大小</string>
     <string name="select_end">文本选择结束位置</string>
     <string name="select_start">文本选择开始位置</string>
-    <string name="share_layout">共用布局</string>
+    <string name="share_layout">共用</string>
     <string name="browser">浏览器</string>
     <string name="web_search">网页搜索</string>
     <string name="import_default_rule">导入默认规则</string>
@@ -998,8 +978,6 @@
     <string name="text_bold_title">标题</string>
     <string name="full_screen_gestures_support">全面屏手势优化</string>
     <string name="disable_return_key">禁用返回键</string>
-
-    <!--color-->
     <string name="primary">主色调</string>
     <string name="accent">强调色</string>
     <string name="background_color">背景色</string>
@@ -1113,7 +1091,7 @@
     <string name="non_action">无操作</string>
     <string name="body_title">正文标题</string>
     <string name="show_hide">显示/隐藏</string>
-    <string name="header_footer">页眉<![CDATA[&]]>页脚</string>
+    <string name="header_footer">页眉&amp;页脚</string>
     <string name="rule_subscription">规则订阅</string>
     <string name="rule_sub_empty_msg">添加大佬们提供的规则导入地址\n添加后点击可导入规则</string>
     <string name="get_book_progress">拉取云端进度</string>
@@ -1292,8 +1270,6 @@
     <string name="select_book_folder">选择保存书籍的文件夹</string>
     <string name="user_agent">用户代理</string>
     <string name="bg_alpha">背景透明度</string>
-
-    <!-- check source config string -->
     <string name="check_source_config">校验设置</string>
     <string name="check_source_item">校验项目</string>
     <string name="check_source_timeout">单个书源校验超时（秒）</string>
@@ -1387,7 +1363,6 @@
     <string name="image_retain_number_summary">保留已读章节数量 %s</string>
     <string name="image_retain_number">漫画保留数量</string>
     <string name="export_pics_file">TXT 导出图片</string>
-    <!-- string end -->
     <string name="error_decode_bitmap">图片解码失败</string>
     <string name="error_image_url_empty">图片链接为空，检查替换净化规则</string>
     <string name="variable_comment">变量说明(variableComment)</string>
@@ -1679,7 +1654,7 @@
     <string name="enable_auto_scroll">开启滚动</string>
     <string name="manga_footer_config">页脚配置</string>
     <string name="setting_manga_auto_page_speed">设置自动翻页速度</string>
-    <string name="book_reader_info_bar">页数. %1$d/%2$d  章节. %3$d/%4$d -> %5$s%%</string>
+    <string name="book_reader_info_bar">页数. %1$d/%2$d  章节. %3$d/%4$d -&gt; %5$s%%</string>
     <string name="menu_download_after">下载之后章节</string>
     <string name="menu_download_all">下载全部章节</string>
     <string name="manga_header_chapter">《章节和文案》隐藏</string>
@@ -1749,7 +1724,6 @@
     <string name="auto_backup_targets_summary">选择参与自动备份的目标（本地或云）</string>
     <string name="auto_backup_targets_none">未选择任何目标，不会自动备份</string>
     <string name="auto_backup_targets_master_off">总开关已关闭，不会自动备份</string>
-
     <string name="auto_check_new_backup_t">自动检查新备份</string>
     <string name="auto_check_new_backup_s">打开软件时检查是否有新备份，有新备份时提示是否更新</string>
     <string name="r_preloadJs">预加载Js（preloadJs）</string>
@@ -1767,8 +1741,6 @@
     <string name="click_image_way">点击图片方式</string>
     <string name="auto_update_summary">每天自动检查应用更新</string>
     <string name="sys_image_picker">系统图片选择器</string>
-
-    <!-- Debug Tools -->
     <string name="debug_tools">调试工具</string>
     <string name="debug_tools_desc">编码转换、HTTP请求、正则测试等调试工具</string>
     <string name="debug_encode_tools">编码转换</string>
@@ -1820,8 +1792,6 @@
     <string name="debug_ua_safari_ios">Safari iOS</string>
     <string name="debug_ua_firefox">Firefox</string>
     <string name="debug_ua_custom">自定义</string>
-    
-    <!-- CURL Test -->
     <string name="debug_curl_test">CURL测试</string>
     <string name="debug_curl_test_desc">解析执行CURL命令</string>
     <string name="debug_curl_input">CURL命令</string>
@@ -1838,8 +1808,6 @@
     <string name="debug_message">消息</string>
     <string name="debug_duration">耗时</string>
     <string name="debug_error">错误</string>
-    
-    <!-- Ping Test -->
     <string name="debug_ping_test">Ping测试</string>
     <string name="debug_ping_test_desc">测试域名或IP连通性</string>
     <string name="debug_ping_host">目标主机</string>
@@ -1876,8 +1844,6 @@
     <string name="debug_ping_hide">收起</string>
     <string name="debug_ping_success">成功</string>
     <string name="debug_ping_failed">失败</string>
-    
-    <!-- Regex Test Dialog -->
     <string name="test_input">测试输入</string>
     <string name="match_result">匹配结果</string>
     <string name="realtime_preview">实时预览</string>
@@ -1894,10 +1860,7 @@
     <string name="zero_match">0 处匹配</string>
     <string name="input_test_text_hint">请输入测试文本</string>
     <string name="regex_mode">正则</string>
-
-    <!-- Smart Import -->
     <string name="smart_import">智能导入</string>
-    <!-- URL Record -->
     <string name="url_record_count">共 %1$d 条记录</string>
     <string name="url_record">URL访问记录</string>
     <string name="record_url_switch">启用URL记录</string>
@@ -1914,18 +1877,12 @@
     <string name="detected_as">识别为: %1$s (%2$d条)</string>
     <string name="detecting">识别中...</string>
     <string name="unknown_type">未知类型</string>
-
-    <!-- Bookshelf Actions -->
-
-    <!-- Underline Settings -->
     <string name="underline_width_setting">下划线粗细</string>
     <string name="underline_width">粗细</string>
     <string name="underline_width_thin">细</string>
     <string name="underline_width_thick">粗</string>
     <string name="underline_offset_near">近</string>
     <string name="underline_offset_far">远</string>
-
-    <!-- Read Record Screen -->
     <string name="rr_confirm_delete">确认删除</string>
     <string name="rr_confirm_delete_msg">确定要删除这条阅读记录吗？</string>
     <string name="rr_dont_show_again">不再提示</string>
@@ -1954,8 +1911,6 @@
     <string name="rr_yesterday">昨天</string>
     <string name="rr_day_before_yesterday">前天</string>
     <string name="rr_unknown_author">未知作者</string>
-
-    <!-- Summary Card -->
     <string name="rr_total_read_achievement">累计阅读成就</string>
     <string name="rr_books_read">已读</string>
     <string name="rr_book_unit">本书</string>
@@ -1985,8 +1940,6 @@
     <string name="rr_days_suffix">天</string>
     <string name="rr_more">更多</string>
     <string name="book_read_time_label">阅读时长：%s</string>
-
-    <!-- Heatmap Calendar -->
     <string name="rr_heatmap_title">阅读日历</string>
     <string name="rr_heatmap_subtitle">查看每天的阅读分布</string>
     <string name="rr_heatmap_count">次数</string>
@@ -2021,20 +1974,14 @@
     <string name="rr_heatmap_date_range">%1$s - %2$s</string>
     <string name="rr_heatmap_prev_period">上一周期</string>
     <string name="rr_heatmap_next_period">下一周期</string>
-
-    <!-- Date Format -->
     <string name="rr_date_format_md">M月d日</string>
     <string name="rr_date_format_md_weekday">M月d日 E</string>
-
-    <!-- Book Cache Selector -->
     <string name="bcs_title">书籍缓存选择</string>
     <string name="bcs_save_selection">保存选择</string>
     <string name="bcs_export_selected">导出选中</string>
     <string name="bcs_selected_count">已选 %d 本</string>
     <string name="bcs_total_size">总大小: %s</string>
     <string name="bcs_deselect_all">取消全选</string>
-
-    <!-- TTS Debug -->
     <string name="play_audio">播放音频</string>
     <string name="view_js_lib">查看JS库</string>
     <string name="view_result">查看结果</string>
@@ -2059,12 +2006,8 @@
     <string name="import_zip">导入zip</string>
     <string name="cover_gallery">封面图集</string>
     <string name="cover_gallery_summary">管理分组封面图集，可设置为全局默认封面源</string>
-
-    <!-- Multi Select Dialog -->
     <string name="multi_select_selected_count">已选 %1$d/%2$d</string>
     <string name="multi_select_total_size">总大小: %1$s</string>
-
-    <!-- File Validation Dialog -->
     <string name="fvd_title">选择恢复内容</string>
     <string name="fvd_detect_format">检测格式</string>
     <string name="fvd_select_all">全选</string>
@@ -2088,8 +2031,6 @@
     <string name="fvd_webdav_error">WebDavError\n%s\n将从本地备份恢复。</string>
     <string name="fvd_jianguoyun_limit">由于坚果云限制列出文件数量，部分备份可能未显示，请及时清理旧备份</string>
     <string name="fvd_webdav_restore_error">WebDav恢复出错\n%s</string>
-
-    <!-- Explore Show Column Layout -->
     <string name="switch_layout">切换布局</string>
     <string name="switch_layout_current">切换布局(当前:%1$s)</string>
     <string name="switch_to_new_explore">切换到新版发现</string>
@@ -2105,26 +2046,19 @@
     <string name="switch_layout_list">列表</string>
     <string name="switch_layout_grid">网格</string>
     <string name="switch_layout_waterfall">瀑布流</string>
-
-    <!-- 书架布局 -->
     <string name="book_view">书籍视图</string>
     <string name="folder_view">文件夹视图</string>
-    <!-- 列表视图显示更多信息 -->
     <string name="show_more_info">显示更多信息</string>
     <string name="show_intro">显示简介</string>
     <string name="show_bookshelf_read_progress">显示阅读进度</string>
     <string name="show_category_info">显示分类信息等</string>
     <string name="show_book_border">显示外边框</string>
-    <!-- 简介行数选择 -->
     <string name="intro_lines">简介行数</string>
     <string name="intro_lines_1">1行</string>
     <string name="intro_lines_2">2行</string>
     <string name="intro_lines_3">3行</string>
     <string name="intro_lines_4">4行</string>
-    <!-- 下拉选择分组（仅分组样式为标签时生效） -->
     <string name="dropdown_select_group">下拉选择分组</string>
-
-    <!-- 视频播放器手势控制设置 -->
     <string name="double_tap_seek_enabled">双击快退/快进</string>
     <string name="double_tap_seek_seconds">双击跳转秒数</string>
     <string name="double_tap_seek_seconds_summary">双击跳转秒数：%d秒</string>
@@ -2138,7 +2072,6 @@
     <string name="quick_jump_back_b">快退%d分钟</string>
     <string name="quick_jump_forward_b">快进%d分钟</string>
     <string name="quick_jump_forward_a">快进%d分钟</string>
-    <!-- 播放器快捷设置面板与全屏控件 -->
     <string name="video_danmaku">弹幕</string>
     <string name="video_aspect_ratio">画面比例</string>
     <string name="video_aspect_default">自适应</string>
@@ -2151,8 +2084,6 @@
     <string name="prev_episode">上一集</string>
     <string name="video_paused">已暂停</string>
     <string name="video_playing">播放中</string>
-
-    <!-- Code Editor Settings -->
     <string name="edit_code">编辑代码</string>
     <string name="edit_theme_monokai">莫奈亮光</string>
     <string name="edit_theme_monokai_dimmed">莫奈柔光</string>
@@ -2174,16 +2105,12 @@
     <string name="auto_wrap">自动换行</string>
     <string name="font_size">字体大小 %d</string>
     <string name="view_code">查看代码</string>
-
-    <!-- Video Settings -->
     <string name="float_permission_rationale">阅读需要悬浮窗权限来显示播放窗口</string>
     <string name="video">视频</string>
     <string name="float_window">悬浮窗</string>
     <string name="video_play">视频播放</string>
     <string name="overlay">叠加</string>
     <string name="margin">间距</string>
-
-    <!-- Reading & Source Settings -->
     <string name="no_more_chapter">没有更多章节</string>
     <string name="replace_to_js">js处理</string>
     <string name="enable_preload">预加载</string>
@@ -2191,19 +2118,13 @@
     <string name="rule_call_back">回调操作（callBackJs）</string>
     <string name="next_page_lazy_load">下一页懒加载</string>
     <string name="write_source_comment">写入源注释</string>
-
-    <!-- Layout & UI Settings -->
     <string name="layout_type">样式：</string>
     <string name="layout_list_compact">紧凑列表</string>
     <string name="custom_button">定制按钮</string>
-
-    <!-- App Settings -->
     <string name="time_hour">小时</string>
     <string name="welcome_show_time">欢迎页显示时间</string>
     <string name="welcome_show_time_summary">设为0不显示欢迎页</string>
     <string name="domain">域名</string>
-
-    <!-- History & Read Record -->
     <string name="preview_dict">预览字典</string>
     <string name="explore_block_rule">屏蔽规则</string>
     <string name="explore_block_rule_config">屏蔽规则</string>
@@ -2252,8 +2173,6 @@
     <string name="explore_block_rule_scope_rss_intro">简介</string>
     <string name="block_rule_manage">屏蔽规则</string>
     <string name="block_rule_manage_summary">管理发现、搜索和订阅源的屏蔽规则</string>
-
-    <!-- 首页字符串 -->
     <string name="homepage_title">首页</string>
     <string name="homepage_module_manage">模块管理</string>
     <string name="homepage_switch_layout">切换布局</string>
@@ -2277,8 +2196,6 @@
     <string name="homepage_create_button_group">创建按钮组（%d个）</string>
     <string name="homepage_create_ranking_group">创建排行榜组（%d个）</string>
     <string name="homepage_selected_categories_count">已选 %d 个分类</string>
-    
-    <!-- 书籍底部弹窗 -->
     <string name="already_in_bookshelf">已在书架中</string>
     <string name="same_name_book_in_shelf">书架里有同名书籍，点击加入书架会覆盖当前版本</string>
     <string name="category">分类</string>
@@ -2286,8 +2203,6 @@
     <string name="intro">简介</string>
     <string name="view_details">查看详情</string>
     <string name="added_to_bookshelf">已加入书架：%s</string>
-
-    <!-- 首页管理字符串 -->
     <string name="homepage_search_source">搜索书源</string>
     <string name="homepage_group_filter">分组筛选</string>
     <string name="homepage_all_groups">全部分组</string>
@@ -2297,14 +2212,10 @@
     <string name="homepage_browse_rss_source_modules">浏览订阅源模块</string>
     <string name="homepage_drag_sort">拖拽排序</string>
     <string name="homepage_view">查看</string>
-
-    <!-- 书源浏览详情字符串 -->
     <string name="homepage_joined">已加入</string>
     <string name="homepage_discover">发现</string>
     <string name="homepage_module_type">模块类型</string>
     <string name="homepage_manual_add_module">手动添加模块</string>
-
-    <!-- 首页模块管理字符串 -->
     <string name="homepage_module_manage_title">首页模块管理</string>
     <string name="homepage_set_detail">集详情</string>
     <string name="homepage_browse_source">浏览书源</string>
@@ -2333,8 +2244,6 @@
     <string name="homepage_url">URL</string>
     <string name="homepage_args">参数 (args)</string>
     <string name="homepage_layout_config">布局配置 (layoutConfig)</string>
-
-    <!-- 模块类型字符串 -->
     <string name="module_type_banner">横滑轮播</string>
     <string name="module_type_card">推荐卡片</string>
     <string name="module_type_grid">网格</string>
@@ -2343,14 +2252,12 @@
     <string name="module_type_waterfall">错位瀑布流</string>
     <string name="module_type_infinite_grid">无限网格</string>
     <string name="module_type_button_group">按钮组</string>
-
-    <!-- 视频播放器跳过片头片尾 -->
     <string name="skip_intro_outro_enabled">跳过片头片尾</string>
     <string name="skip_intro_seconds">跳过片头秒数</string>
     <string name="skip_outro_seconds">跳过片尾秒数</string>
     <string name="skip_seconds_summary">秒数：%d秒</string>
 
-    <!-- GEd520-main: theme/nav/top/bubble manage -->
+    
 ﻿<string name="accent_color">强调色</string>
     <string name="add_nav_bar_config">添加底栏包</string>
     <string name="add_theme">添加主题</string>
@@ -2438,8 +2345,8 @@
     <string name="highlight_rule_enable_all">全部启用</string>
     <string name="highlight_rule_enable_group">启用该分组</string>
     <string name="highlight_rule_enabled_count">%1$d 条规则 · 已启用 %2$d 条</string>
-    <string name="image_crop_failed">&#22270;&#29255;&#35009;&#21098;&#22833;&#36133;&#65306;%1$s</string>
-    <string name="image_crop_hint">&#25302;&#21160;&#25110;&#21452;&#25351;&#32553;&#25918;&#22270;&#29255;&#21518;&#30830;&#35748;&#35009;&#21098;</string>
+    <string name="image_crop_failed">图片裁剪失败：%1$s</string>
+    <string name="image_crop_hint">拖动或双指缩放图片后确认裁剪</string>
     <string name="import_failed">导入失败</string>
     <string name="import_success">导入成功</string>
     <string name="input_path_or_url">输入路径或链接</string>
@@ -2486,7 +2393,6 @@
     <string name="share_note_select_template">选择分享模板</string>
     <string name="share_note_reader">读者</string>
     <string name="share_note_read_prefix">阅读 %1$s</string>
-
     <string name="share_note_manage_templates">管理模板</string>
     <string name="share_note_loading_preview">正在加载预览...</string>
     <string name="share_note_exporting">正在生成图片...</string>
@@ -2534,8 +2440,6 @@
     <string name="top_bar_wallpaper_unselected">未选择</string>
     <string name="transparent">透明</string>
     <string name="wallpaper">壁纸</string>
-
-    <!-- Hardcoded text extracted to resources -->
     <string name="nav_bar_layout_floating">悬浮底栏</string>
     <string name="nav_bar_layout_standard">常规底栏</string>
     <string name="nav_bar_layout_sidebar">侧边栏</string>
@@ -2589,8 +2493,6 @@
     <string name="app_theme_summary_format">日间：%1$s / %2$s / %3$s / %4$s
 夜间：%5$s / %6$s / %7$s / %8$s</string>
     <string name="shibboleth">口令</string>
-
-    <!-- 权限管理 -->
     <string name="permission_manage">权限管理</string>
     <string name="permission_manage_summary">管理Cookie、Book对象、API和Toast的访问权限</string>
     <string name="permission_manage_not_open">此页面未开放</string>
@@ -2627,7 +2529,6 @@
     <string name="perm_toast_enabled_desc">控制脚本能否弹出Toast</string>
     <string name="perm_toast_duration">Toast时长控制</string>
     <string name="perm_toast_duration_desc">控制Toast显示时长</string>
-    <!-- 精准管理：下载管理 -->
     <string name="download_manage_title">下载管理</string>
     <string name="download_manage_stats">进行中: %1$d  已完成: %2$d  失败: %3$d</string>
     <string name="download_manage_clear_completed">清除已完成</string>
@@ -2656,7 +2557,6 @@
     <string name="download_open_folder_failed">无法打开文件夹</string>
     <string name="download_source_label">来源: %1$s</string>
     <string name="download_link_label">链接: %1$s</string>
-    <!-- 精准管理：存储管理 -->
     <string name="storage_manage_title">存储管理</string>
     <string name="storage_clearing">正在清理 %1$s…</string>
     <string name="storage_clear_all">一键清理</string>
@@ -2691,10 +2591,7 @@
     <string name="storage_open_path">打开路径</string>
     <string name="storage_total_size">缓存总大小</string>
     <string name="storage_cache_item_count">%1$d 项缓存</string>
-    <!-- 精准管理：文件管理 -->
     <string name="file_delete_confirm">确定要删除 \"%1$s\" 吗？</string>
-
-    <!-- 缓存管理：书籍/音频/视频/漫画缓存 -->
     <string name="cache_manage_title">缓存管理</string>
     <string name="cache_manage_summary">统一管理书籍、音频、视频、图片的离线缓存</string>
     <string name="cache_manage_books">书籍</string>
@@ -2737,7 +2634,6 @@
     <string name="cache_manage_batch_empty">没有可操作的缓存</string>
     <string name="cache_manage_batch_upload_done">批量上传完成：成功 %1$d 个，失败 %2$d 个</string>
     <string name="delete_success">已删除</string>
-    <!--Backup restore-->
     <string name="pre_restore_snapshot_t">恢复前快照</string>
     <string name="pre_restore_snapshot_s">恢复前自动备份数据库与章节目录，保留 3 份</string>
     <string name="restore_policy_t">恢复方式</string>
@@ -2780,8 +2676,6 @@
     <string name="js_source_sandbox_output_too_large">沙箱返回值过大</string>
     <string name="js_source_archive_too_large">压缩包数据过大</string>
     <string name="js_source_archive_entry_invalid">压缩包条目名不合法</string>
-
-    <!-- 精准管理：定时任务 -->
     <string name="auto_task_service">定时任务</string>
     <string name="auto_task_manage">定时任务管理</string>
     <string name="auto_task_manage_desc">管理定时任务</string>
@@ -2815,8 +2709,6 @@
     <string name="auto_task_book_update_title">%1$s 有更新</string>
     <string name="auto_task_book_update_content">新章节：%1$d  最新：%2$s</string>
     <string name="auto_task_book_update_content_count">新章节：%1$d</string>
-
-    <!-- MCP 服务 -->
     <string name="mcp_manage">MCP 服务</string>
     <string name="mcp_manage_desc">管理 MCP 服务、端口与工具模块</string>
     <string name="mcp_service">MCP 服务</string>
@@ -2867,4 +2759,23 @@
     <string name="mcp_perm_battery_desc">避免息屏或长时间停留在后台时被系统停止服务。</string>
     <string name="mcp_perm_local_network_title">本地网络访问</string>
     <string name="mcp_perm_local_network_desc">Android 17 及以上：允许同网段的其它设备访问 MCP 服务；未授予时只有本机能连接。</string>
+    <string name="page_anim_effect">特效</string>
+    <string name="page_effect_style_title">特效样式</string>
+    <string name="page_effect_color_title">特效颜色</string>
+    <string name="page_effect_custom_duration">自定义翻页时长</string>
+    <string name="page_effect_duration_fast">快</string>
+    <string name="page_effect_duration_slow">慢</string>
+    <string name="page_anim_speed">速度</string>
+    <string name="effect_style_label">特效样式</string>
+    <string name="effect_color_label">颜色</string>
+    <string name="typo_tab_body">正文</string>
+    <string name="typo_tab_title">标题</string>
+    <string name="typo_tab_margin">边距</string>
+    <string name="typo_font_weight">字重</string>
+    <string name="typo_title_pos">标题位置</string>
+    <string name="toggle_full_justify">两端对齐</string>
+    <string name="toggle_bottom_justify">底部对齐</string>
+    <string name="toggle_zh_layout">中文分行</string>
+    <string name="toggle_line_start_punct">行首标点</string>
+    <string name="toggle_keep_blank">保留空行</string>
 </resources>

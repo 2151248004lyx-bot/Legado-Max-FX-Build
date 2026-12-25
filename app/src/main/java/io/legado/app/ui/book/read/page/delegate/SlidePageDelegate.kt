@@ -6,8 +6,19 @@ import io.legado.app.ui.book.read.page.ReadView
 import io.legado.app.ui.book.read.page.entities.PageDirection
 
 class SlidePageDelegate(readView: ReadView) : HorizontalPageDelegate(readView) {
+    override val fluidTouch: Boolean get() = true
+
+    override fun canSkipChildrenDraw(): Boolean {
+        if (!isRunning || mDirection == PageDirection.NONE) return false
+        val offsetX = touchX - startX
+        return if (mDirection == PageDirection.NEXT) offsetX <= 0f else offsetX >= 0f
+    }
 
     override fun onAnimStart(animationSpeed: Int) {
+        if (fluidTouch) {
+            startFluidAnim(animationSpeed, 0.9f)
+            return
+        }
         val distanceX: Float
         when (mDirection) {
             PageDirection.NEXT -> distanceX =

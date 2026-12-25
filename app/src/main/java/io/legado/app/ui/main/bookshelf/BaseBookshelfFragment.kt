@@ -18,6 +18,7 @@ import io.legado.app.databinding.DialogBookshelfConfigBinding
 import io.legado.app.databinding.DialogEditTextBinding
 import io.legado.app.help.config.AppConfig
 import io.legado.app.lib.dialogs.alert
+import io.legado.app.ui.widget.PillStyle
 import io.legado.app.ui.about.AppLogDialog
 import io.legado.app.ui.book.cache.CacheActivity
 import io.legado.app.ui.book.group.GroupManageDialog
@@ -266,6 +267,18 @@ abstract class BaseBookshelfFragment(layoutId: Int) :
                                 }
                         }
                         rgbLayout.checkByIndex(showBookname)
+                        PillStyle.refreshGroup(rgbLayout)
+                        rgbLayout.setOnCheckedChangeListener { _, _ ->
+                            PillStyle.refreshGroup(rgbLayout)
+                            // 点胶囊立即生效刷新书架，无需再点弹窗确定
+                            val idx = rgbLayout.getCheckedIndex()
+                            if (idx >= 0) {
+                                showBookname = idx
+                                AppConfig.showBookname = idx
+                                bookNameChoice.visibility = if (bookLayout > 1) View.VISIBLE else View.GONE
+                                postEvent(EventBus.BOOKSHELF_REFRESH, "")
+                            }
+                        }
                         // 根据书籍视图控制书名显示选项的可见性
                         bookNameChoice.visibility = if (bookLayout > 1) View.VISIBLE else View.GONE
                         spBookView.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
