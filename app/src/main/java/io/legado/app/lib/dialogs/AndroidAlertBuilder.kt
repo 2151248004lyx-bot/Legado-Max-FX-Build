@@ -38,7 +38,7 @@ internal class AndroidAlertBuilder(override val ctx: Context) : AlertBuilder<Ale
             val d = dialogRef ?: return@buildSelectorGrid
             onPick(d, index)
             // 先让选中态绘制出来，再关闭弹窗
-            d.post { if (d.isShowing) d.dismiss() }
+            android.os.Handler(android.os.Looper.getMainLooper()).post { if (d.isShowing) d.dismiss() }
         }
         builder.setView(view)
         return true
@@ -204,7 +204,7 @@ internal class AndroidAlertBuilder(override val ctx: Context) : AlertBuilder<Ale
             ) { index ->
                 val d = dialogRef ?: return@buildSelectorGrid
                 onClick(d, index)
-                d.post { if (d.isShowing) d.dismiss() }
+                android.os.Handler(android.os.Looper.getMainLooper()).post { if (d.isShowing) d.dismiss() }
             }
             onDialogReady = { dialogRef = it }
             builder.setView(view)

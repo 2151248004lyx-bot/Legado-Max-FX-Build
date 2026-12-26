@@ -122,9 +122,10 @@ object PageEffectPicker {
         val dlg = AlertDialog.Builder(context)
             .setTitle(R.string.page_anim_effect)
             .setView(view)
-            .setCanceledOnTouchOutside(true)
             .create()
         dialogRef = dlg
+        dlg.setCanceledOnTouchOutside(true)
+        dlg.setCanceledOnTouchOutside(true)
         dlg.show()
     }
 

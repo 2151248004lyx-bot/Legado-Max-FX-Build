@@ -101,7 +101,7 @@ class TipConfigDialog : BaseDialogFragment(R.layout.dialog_tip_config) {
 
     private fun refreshTitleModePills() = binding.run {
         for (i in 0 until rgTitleMode.childCount) {
-            (rgTitleMode[i] as? RadioButton)?.let { PillStyle.applyRadio(it, it.isChecked) }
+            (rgTitleMode.getChildAt(i) as? RadioButton)?.let { PillStyle.applyRadio(it, it.isChecked) }
         }
     }
 
