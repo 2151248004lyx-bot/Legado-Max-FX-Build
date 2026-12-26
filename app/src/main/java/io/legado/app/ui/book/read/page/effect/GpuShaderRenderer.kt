@@ -77,6 +77,14 @@ internal class GpuShaderRenderer(private val agsl: String) {
         canvas.drawRect(0f, 0f, w, h, paint)
     }
 
+    /** 位图重绘了但 RuntimeShader 编译结果保留：只清贴图缓存，下一帧重设贴图，微秒级开销 */
+    fun invalidateTextures() {
+        cachedOld = null
+        cachedNew = null
+        oldShader = null
+        newShader = null
+    }
+
     /** 位图换了就把纹理uniform 一起换掉，避免抓着已回收的纹理。 */
     fun release() {
         cachedOld = null

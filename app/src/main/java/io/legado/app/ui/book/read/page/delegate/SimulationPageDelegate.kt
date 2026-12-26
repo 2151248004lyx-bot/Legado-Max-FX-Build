@@ -12,8 +12,6 @@ import android.graphics.Region
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.view.MotionEvent
-import android.view.animation.DecelerateInterpolator
-import android.widget.Scroller
 import io.legado.app.help.config.ReadBookConfig
 import io.legado.app.ui.book.read.page.ReadView
 import io.legado.app.ui.book.read.page.entities.PageDirection
@@ -27,8 +25,6 @@ import kotlin.math.sin
 
 @Suppress("DEPRECATION")
 class SimulationPageDelegate(readView: ReadView) : HorizontalPageDelegate(readView) {
-    override val useCanvasRecorders: Boolean get() = false
-
     //不让x,y为0,否则在点计算时会有问题
     private var mTouchX = 0.1f
     private var mTouchY = 0.1f
@@ -209,20 +205,7 @@ class SimulationPageDelegate(readView: ReadView) : HorizontalPageDelegate(readVi
         }
     }
 
-    /** 按总滑动进度判断是否翻页（滑过约 28% 即算翻，往回轻缩不再被误判），替代只看最后一帧方向 */
-    override fun computeLegacyCancel(sumX: Float): Boolean {
-        val w = viewWidth.coerceAtLeast(1)
-        val progress = if (mDirection == PageDirection.NEXT) {
-            (startX - sumX) / w
-        } else {
-            (sumX - startX) / w
-        }
-        return progress < 0.28f
-    }
-
     override fun onAnimStart(animationSpeed: Int) {
-        // 松手后走减速曲线，替代原来的匀速硬停
-        scroller = Scroller(context, DecelerateInterpolator(1.65f))
         var dx: Float
         val dy: Float
         // dy 垂直方向滑动的距离，负值会使滚动向上滚动

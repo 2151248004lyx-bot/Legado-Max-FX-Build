@@ -5,34 +5,27 @@ import android.graphics.Canvas
 import io.legado.app.help.config.ReadBookConfig
 import io.legado.app.ui.book.read.page.ReadView
 import io.legado.app.ui.book.read.page.effect.BitmapPageEffect
+import io.legado.app.ui.book.read.page.effect.GpuPageEffect
 import io.legado.app.ui.book.read.page.effect.GpuShaderRenderer
 import io.legado.app.ui.book.read.page.effect.PageEffect
 import io.legado.app.ui.book.read.page.effect.PageEffects
 import io.legado.app.ui.book.read.page.entities.PageDirection
 import io.legado.app.utils.screenshot
+import kotlin.math.sin
 
 /**
  * 翻页特效代理（Max 版）。
- *
- * 手势直接复用 [HorizontalPageDelegate] 的新跟手/惯性逻辑：
- * - 方向一确定就把当前页和目标页直接渲染成 GPU 就绪位图（自带 prepareToDraw），
- *   避免第一帧 onDraw 里才临时软件截图造成的卡顿；
- * - 安卓 13 以下或着色器失败时自动回退到纯 Canvas 绘制。
+ * 手势完全沿用 HorizontalPageDelegate 原版判定，不做额外灵敏度放宽；
+ * 着色器在全局缓存中只编译一次，翻页/换色不重新编译，切颜色不重载页面。
  */
 class EffectPageDelegate(readView: ReadView) : HorizontalPageDelegate(readView) {
 
-    override val fluidTouch: Boolean get() = true
-
-    override val useCanvasRecorders: Boolean get() = false
-
-    override fun canSkipChildrenDraw(): Boolean = isRunning
-
-    private var effect: PageEffect = PageEffects.of(ReadBookConfig.pageEffect)
+    private var effectIndex: Int = ReadBookConfig.pageEffect
+    private var effect: PageEffect = PageEffects.of(effectIndex)
     private var gpuEffect: BitmapPageEffect? = asGpuEffect(effect)
 
     private var pageBitmap: Bitmap? = null
     private var otherBitmap: Bitmap? = null
-    private var recordersReady = false
 
     private val bottomFrame = PageEffect.Frame { canvas ->
         curRecorder.draw(canvas)
@@ -47,80 +40,81 @@ class EffectPageDelegate(readView: ReadView) : HorizontalPageDelegate(readView) 
         if (GpuShaderRenderer.isSupported()) e as? BitmapPageEffect else null
 
     override fun setDirection(direction: PageDirection) {
-        // 不走基类 setBitmap()，避免把两页重复录进 CanvasRecorder 再拷一遍
-        mDirection = direction
-        prepareFrames()
+        super.setDirection(direction)
+        prepareGpuBitmaps()
     }
 
+    /** 特效编号或颜色变化：只刷新绘制参数，不重新加载书籍页面；只有编号变化才换绘制器 */
     fun refreshEffect() {
-        recycleBitmaps()
-        effect = PageEffects.of(ReadBookConfig.pageEffect)
-        gpuEffect = asGpuEffect(effect)
-        recordersReady = false
+        val newIdx = ReadBookConfig.pageEffect
+        if (newIdx != effectIndex) {
+            effectIndex = newIdx
+            effect = PageEffects.of(effectIndex)
+            gpuEffect = asGpuEffect(effect)
+            if (isRunning || isMoved) prepareGpuBitmaps()
+        }
         readView.invalidate()
     }
 
-    private fun prepareFrames() {
-        val gpu = gpuEffect
-        if (gpu != null && viewWidth > 0 && viewHeight > 0) {
-            try {
-                // 位图像素要重画，先解掉渲染器持有的旧 BitmapShader 纹理引用
-                gpu.release()
-                if (pageBitmap == null || pageBitmap?.width != viewWidth || pageBitmap?.height != viewHeight) {
-                    recycleBitmaps()
-                    pageBitmap = Bitmap.createBitmap(viewWidth, viewHeight, Bitmap.Config.ARGB_8888)
-                    otherBitmap = Bitmap.createBitmap(viewWidth, viewHeight, Bitmap.Config.ARGB_8888)
-                }
-                pageBitmap = curPage.screenshot(pageBitmap, null)
-                val targetPage = if (mDirection == PageDirection.PREV) prevPage else nextPage
-                otherBitmap = targetPage.screenshot(otherBitmap, null)
-                recordersReady = false
-                return
-            } catch (e: Throwable) {
+    private fun prepareGpuBitmaps() {
+        if (!GpuShaderRenderer.isSupported() || viewWidth <= 0 || viewHeight <= 0) return
+        try {
+            if (pageBitmap == null || pageBitmap?.width != viewWidth || pageBitmap?.height != viewHeight || pageBitmap?.isRecycled == true) {
                 recycleBitmaps()
+                pageBitmap = Bitmap.createBitmap(viewWidth, viewHeight, Bitmap.Config.ARGB_8888)
+                otherBitmap = Bitmap.createBitmap(viewWidth, viewHeight, Bitmap.Config.ARGB_8888)
             }
+            pageBitmap = curPage.screenshot(pageBitmap, null)
+            val targetPage = if (mDirection == PageDirection.PREV) prevPage else nextPage
+            otherBitmap = targetPage.screenshot(otherBitmap, null)
+            (gpuEffect as? GpuPageEffect)?.invalidateTextures()
+        } catch (_: Throwable) {
         }
-        // Canvas 路径：录进 recorder
-        super.setBitmap()
-        recordersReady = true
     }
 
-    override fun onAnimStart(animationSpeed: Int) {
-        val pace = if (ReadBookConfig.pageEffectCustomDuration) {
-            ReadBookConfig.pageEffectDuration.coerceIn(0.3f, 2.5f)
-        } else {
-            DEFAULT_PACE
-        }
-        startFluidAnim(animationSpeed, pace)
+    private fun currentProgress(): Float {
+        val w = viewWidth.coerceAtLeast(1).toFloat()
+        val offsetX = touchX - startX
+        val d = if (mDirection == PageDirection.PREV) offsetX else -offsetX
+        return (d / w).coerceIn(0f, 1f)
     }
 
     override fun onDraw(canvas: Canvas) {
         if (mDirection == PageDirection.NONE || !isRunning) return
-        val progress = fluidProgress()
+        val progress = currentProgress()
         val forward = mDirection == PageDirection.NEXT
+        val color = ReadBookConfig.pageEffectColor
         val gpu = gpuEffect
         val old = pageBitmap
         val new = otherBitmap
+        var drawnGpu = false
         if (gpu != null && old != null && new != null && !old.isRecycled && !new.isRecycled) {
-            if (gpu.drawWithBitmaps(canvas, progress, forward, old, new, ReadBookConfig.pageEffectColor)) {
-                return
+            try {
+                drawnGpu = gpu.drawWithBitmaps(canvas, progress, forward, old, new, color)
+            } catch (_: Throwable) {
+                drawnGpu = false
             }
         }
-        if (!recordersReady) {
-            super.setBitmap()
-            recordersReady = true
+        if (!drawnGpu) {
+            effect.draw(canvas, progress, forward, viewWidth, viewHeight, bottomFrame, topFrame)
+            // 非 GPU 回退路径下也画颜色过渡：彩虹球画彩虹柔光，普通色球画所选颜色柔光，颜色必选得中、看得见
+            if (progress in 0.001f..0.999f) {
+                drawColorTintOverlay(canvas, progress, color)
+            }
         }
-        effect.draw(canvas, progress, forward, viewWidth, viewHeight, bottomFrame, topFrame)
-        // 非 GPU 回退路径下，五颜六色模式叠一层流动的彩虹柔光，保证老设备也有彩色过渡
-        if (ReadBookConfig.pageEffectColor == PageEffects.RAINBOW_COLOR && progress in 0.001f..0.999f) {
-            val w = viewWidth.toFloat()
-            val h = viewHeight.toFloat()
+    }
+
+    private fun drawColorTintOverlay(canvas: Canvas, progress: Float, color: Int) {
+        val w = viewWidth.toFloat()
+        val h = viewHeight.toFloat()
+        val envelope = sin(progress * Math.PI).toFloat()
+        if (color == PageEffects.RAINBOW_COLOR) {
             if (rainbowPaint.shader == null) {
                 rainbowPaint.shader = android.graphics.LinearGradient(
-                    0f, 0f, w * 0.8f, h * 0.8f,
+                    0f, 0f, w * 0.85f, h * 0.85f,
                     intArrayOf(
-                        0x99FF1744.toInt(), 0x99FFEA00.toInt(), 0x9929B6F6.toInt(),
-                        0x997C4DFF.toInt(), 0x99FF1744.toInt()
+                        0x80FF1744.toInt(), 0x80FFEA00.toInt(), 0x8029B6F6.toInt(),
+                        0x807C4DFF.toInt(), 0x80FF1744.toInt()
                     ), null, android.graphics.Shader.TileMode.REPEAT
                 )
             }
@@ -128,8 +122,53 @@ class EffectPageDelegate(readView: ReadView) : HorizontalPageDelegate(readView) 
                 setTranslate(progress * w * 0.6f, (1f - progress) * h * 0.3f)
             }
             rainbowPaint.shader?.setLocalMatrix(matrix)
+            rainbowPaint.alpha = (150 * envelope).toInt().coerceIn(0, 255)
             canvas.drawRect(0f, 0f, w, h, rainbowPaint)
+        } else {
+            // 普通色球：画一道带所选颜色的边缘过渡光带，不会把正文盖死但颜色一眼可见
+            val edgePaint = tintPaint
+            val positions = floatArrayOf(0f, 0.5f, 1f)
+            val a = (90 * envelope).toInt().coerceIn(0, 255)
+            val c = android.graphics.Color.argb(a, android.graphics.Color.red(color), android.graphics.Color.green(color), android.graphics.Color.blue(color))
+            val c0 = android.graphics.Color.argb(0, android.graphics.Color.red(color), android.graphics.Color.green(color), android.graphics.Color.blue(color))
+            edgePaint.shader = android.graphics.LinearGradient(
+                0f, 0f, w * (0.3f + 0.6f * progress), h * (0.3f + 0.6f * progress),
+                intArrayOf(c0, c, c0), positions, android.graphics.Shader.TileMode.CLAMP
+            )
+            canvas.drawRect(0f, 0f, w, h, edgePaint)
         }
+    }
+
+    private val tintPaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
+    private val rainbowPaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
+
+    override fun onAnimStart(animationSpeed: Int) {
+        val distanceX: Float
+        when (mDirection) {
+            PageDirection.NEXT -> distanceX =
+                if (isCancel) {
+                    var dis = viewWidth - startX + touchX
+                    if (dis > viewWidth) {
+                        dis = viewWidth.toFloat()
+                    }
+                    viewWidth - dis
+                } else {
+                    -(touchX + (viewWidth - startX))
+                }
+
+            else -> distanceX =
+                if (isCancel) {
+                    -(touchX - startX)
+                } else {
+                    viewWidth - (touchX - startX)
+                }
+        }
+        val speed = if (ReadBookConfig.pageEffectCustomDuration) {
+            (ReadBookConfig.pageEffectDuration.coerceIn(0.3f, 2.5f) * animationSpeed).toInt()
+        } else {
+            animationSpeed
+        }
+        startScroll(touchX.toInt(), 0, distanceX.toInt(), 0, speed)
     }
 
     override fun onAnimStop() {
@@ -139,7 +178,6 @@ class EffectPageDelegate(readView: ReadView) : HorizontalPageDelegate(readView) 
     }
 
     private fun recycleBitmaps() {
-        gpuEffect?.release()
         pageBitmap?.let { if (!it.isRecycled) it.recycle() }
         otherBitmap?.let { if (!it.isRecycled) it.recycle() }
         pageBitmap = null
@@ -147,16 +185,8 @@ class EffectPageDelegate(readView: ReadView) : HorizontalPageDelegate(readView) 
     }
 
     override fun onDestroy() {
+        gpuEffect?.release()
         recycleBitmaps()
         super.onDestroy()
-    }
-
-    private val rainbowPaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
-        alpha = 90
-    }
-
-    private companion object {
-        /** 不开自定义时长时默认比系统速度略轻快一些，减少拖沓感 */
-        const val DEFAULT_PACE = 0.85f
     }
 }

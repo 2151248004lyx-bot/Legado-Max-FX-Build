@@ -44,14 +44,20 @@ class GpuPageEffect(
 
     override val durationScale: Float get() = scale
 
-    private var renderer: Any? = null
-    private var rendererRainbow: Boolean? = null
-    private var broken = false
+    private val baseKey get() = "fx_base:" + agsl
+    private val rainbowKey get() = "fx_rainbow:" + agsl
+    private val rainbowCode by lazy { buildRainbowAgsl(agsl) }
 
     override fun release() {
-        (renderer as? GpuShaderRenderer)?.release()
-        renderer = null
-        rendererRainbow = null
+        // 只释放位图贴图引用，编译好的 RuntimeShader 留在全局缓存里，下次翻页/切换直接复用，绝不重新编译
+        (getCached(baseKey) as? GpuShaderRenderer)?.invalidateTextures()
+        (getCached(rainbowKey) as? GpuShaderRenderer)?.invalidateTextures()
+    }
+
+    /** 页面位图重绘后调用：只失效贴图纹理缓存，保留已编译着色器 */
+    fun invalidateTextures() {
+        (getCached(baseKey) as? GpuShaderRenderer)?.invalidateTextures()
+        (getCached(rainbowKey) as? GpuShaderRenderer)?.invalidateTextures()
     }
 
     override fun draw(
@@ -72,24 +78,49 @@ class GpuPageEffect(
         new: Bitmap,
         color: Int
     ): Boolean {
-        if (broken || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return false
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return false
+        val rainbow = color == PageEffects.RAINBOW_COLOR
+        val key = if (rainbow) rainbowKey else baseKey
         return try {
-            val rainbow = color == PageEffects.RAINBOW_COLOR
-            var r = renderer as? GpuShaderRenderer
-            if (r == null || rendererRainbow != rainbow) {
-                r?.release()
-                val shaderCode = if (rainbow) buildRainbowAgsl(agsl) else agsl
-                r = GpuShaderRenderer(shaderCode)
-                renderer = r
-                rendererRainbow = rainbow
+            var r = getCached(key) as? GpuShaderRenderer
+            if (r == null) {
+                val code = if (rainbow) rainbowCode else agsl
+                r = GpuShaderRenderer(code)
+                putCached(key, r)
             }
             r.draw(canvas, progress, forward, old, new, if (rainbow) android.graphics.Color.WHITE else color)
             true
         } catch (e: Throwable) {
-            // 着色器编译/绑定失败时退回 Canvas 实现，绝不崩
-            broken = true
-            renderer = null
+            // 只有当前这种配色（例如彩虹拼接异常）临时跳过本次 GPU 绘制，退回 Canvas 绘制；
+            // 不销毁其他配色已编译好的着色器，也不永久锁死 GPU 通道
             false
+        }
+    }
+
+    /** 后台线程预热编译该特效的普通色与彩虹色着色器，首次打开选择窗时调用 */
+    fun prewarm() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        for ((key, code) in listOf(baseKey to agsl, rainbowKey to rainbowCode)) {
+            if (getCached(key) == null) {
+                try {
+                    putCached(key, GpuShaderRenderer(code))
+                } catch (_: Throwable) {
+                }
+            }
+        }
+    }
+
+    companion object {
+        private val rendererCache = HashMap<String, Any>()
+
+        private fun getCached(key: String): Any? = synchronized(rendererCache) { rendererCache[key] }
+
+        private fun putCached(key: String, value: Any) {
+            synchronized(rendererCache) { rendererCache[key] = value }
+        }
+
+        fun prewarmAll(effects: List<PageEffect>) {
+            effects.filterIsInstance<GpuPageEffect>().forEach { it.prewarm() }
         }
     }
 }
@@ -222,7 +253,7 @@ object GpuShaders {
  * 其余遮罩公式与明暗阴影保持不变；保留 uTint uniform 供 alpha 通道继续使用。
  */
 internal fun buildRainbowAgsl(src: String): String {
-    if (!src.contains("uTint.rgb") || !src.contains("half4 main(")) return src
+    if (!src.contains("half4 main(")) return src
     val fn = """
         half3 rainbowTint(float2 uv, float p) {
             float h = fract(uv.x * 1.15 + uv.y * 0.85 - p * 1.5);
@@ -233,6 +264,15 @@ internal fun buildRainbowAgsl(src: String): String {
         }
 
     """.trimIndent() + "\n"
-    val withFn = src.replace("half4 main(", fn + "half4 main(")
-    return withFn.replace("uTint.rgb", "rainbowTint(fragCoord / uSize, uProgress)")
+    var out = src.replace("uTint.rgb", "rainbowTint(fragCoord / uSize, uProgress)")
+    out = out.replace("half4 main(", fn + "half4 main(")
+    // 找到最后一个 return 语句，在返回前把结果颜色混入 85% 流动彩虹，保证任何特效公式都有明显彩色过渡
+    val matches = Regex("return\\s+(\\w+)\\s*;").findAll(out).toList()
+    if (matches.isNotEmpty()) {
+        val m = matches.last()
+        val varName = m.groupValues[1]
+        val replacement = "$varName.rgb = mix($varName.rgb, rainbowTint(fragCoord / uSize, uProgress), 0.85);\n            return $varName;"
+        out = out.substring(0, m.range.first) + replacement + out.substring(m.range.last + 1)
+    }
+    return out
 }

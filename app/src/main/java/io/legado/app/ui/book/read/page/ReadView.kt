@@ -208,9 +208,7 @@ class ReadView(context: Context, attrs: AttributeSet) :
     }
 
     override fun dispatchDraw(canvas: Canvas) {
-        // 代理自身能画满全屏时跳过真实子 View，避免每帧画两遍
-        val skipChildren = pageDelegate?.canSkipChildrenDraw() == true
-        if (!skipChildren) super.dispatchDraw(canvas)
+        super.dispatchDraw(canvas)
         pageDelegate?.onDraw(canvas)
         autoPager.onDraw(canvas)
         // 放大镜是自绘的（气泡里画的是当前正文），内容滚动时跟着重画，保持和页面同一帧
@@ -284,23 +282,16 @@ class ReadView(context: Context, attrs: AttributeSet) :
                 if (!isMove) {
                     isMove = absX > slopSquare || absY > slopSquare
                 }
-                val fluid = pageDelegate?.isFluidTouch == true
-                if (isMove || (fluid && !isTextSelected)) {
-                    if (isMove) {
-                        // 移动时取消长按检测
-                        longPressed = false
-                        removeCallbacks(longPressRunnable)
-                    }
+                if (isMove) {
+                    // 移动时取消长按检测
+                    longPressed = false
+                    removeCallbacks(longPressRunnable)
                     if (isTextSelected) {
                         // 如果已选择文本，更新选择范围（放大镜在 selectText 内按端点行定位）
                         selectText(event.x, event.y)
                     } else {
-                        // 否则执行翻页动画（fluid 由代理内部自行判断方向阈值，避免双重死区）
+                        // 否则执行翻页动画
                         pageDelegate?.onTouch(event)
-                        if (fluid && pageDelegate?.isMoved == true) {
-                            longPressed = false
-                            removeCallbacks(longPressRunnable)
-                        }
                     }
                 }
             }
@@ -313,9 +304,8 @@ class ReadView(context: Context, attrs: AttributeSet) :
                 removeCallbacks(longPressRunnable)
                 if (!pressDown) return true
                 pressDown = false
-                val fluid = pageDelegate?.isFluidTouch == true
                 // 如果没有移动且没有长按，执行单击操作
-                if (!pageDelegate!!.isMoved && !isMove && !fluid) {
+                if (!pageDelegate!!.isMoved && !isMove) {
                     if (!longPressed && !pressOnTextSelected) {
                         if (!curPage.onClick(startX, startY)) {
                             onSingleTapUp()
@@ -326,15 +316,8 @@ class ReadView(context: Context, attrs: AttributeSet) :
                 // 如果已选择文本，显示操作菜单
                 if (isTextSelected) {
                     callBack.showTextActionMenu()
-                } else if (pageDelegate!!.isMoved || fluid) {
-                    // fluid 下即使位移小也先交给代理结算（可能是高速轻扫），未被消费再按点击处理
+                } else if (pageDelegate!!.isMoved) {
                     pageDelegate?.onTouch(event)
-                    if (fluid && !pageDelegate!!.isMoved && !isMove && !longPressed && !pressOnTextSelected) {
-                        if (!curPage.onClick(startX, startY)) {
-                            onSingleTapUp()
-                        }
-                        return true
-                    }
                 }
                 pressOnTextSelected = false
             }
@@ -348,7 +331,7 @@ class ReadView(context: Context, attrs: AttributeSet) :
                 // 取消时如果已选择文本，显示操作菜单
                 if (isTextSelected) {
                     callBack.showTextActionMenu()
-                } else if (pageDelegate!!.isMoved || pageDelegate?.isFluidTouch == true) {
+                } else if (pageDelegate!!.isMoved) {
                     pageDelegate?.onTouch(event)
                 }
                 pressOnTextSelected = false
@@ -794,7 +777,7 @@ class ReadView(context: Context, attrs: AttributeSet) :
         curPage.setIsScroll(isScroll)
     }
 
-    /** 切换特效参数后立即使当前特效代理生效 */
+    /** 换特效编号或颜色时轻量刷新当前特效绘制，不重新加载正文 */
     fun refreshPageEffect() {
         (pageDelegate as? EffectPageDelegate)?.refreshEffect()
         invalidate()

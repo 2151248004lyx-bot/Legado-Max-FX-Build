@@ -78,6 +78,13 @@ object PageEffectPicker {
             }
         }
 
+        Thread {
+            try {
+                GpuPageEffect.prewarmAll(PageEffects.all)
+            } catch (_: Throwable) {
+            }
+        }.start()
+
         gridDots.removeAllViews()
         for ((idx, color) in dotValues.withIndex()) {
             val container = FrameLayout(context)
