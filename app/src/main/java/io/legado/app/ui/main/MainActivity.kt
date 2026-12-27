@@ -1101,7 +1101,7 @@ class MainActivity :
         } else {
             bottomNavigationView.restoreThemeIconTint(bgColor)
         }
-        bottomNavigationView.itemBackground = Color.TRANSPARENT.toDrawable()
+        bottomNavigationView.itemBackground = ContextCompat.getDrawable(this@MainActivity, R.drawable.bg_night_aurora_bnv_item)
         applyBottomNavigationShell(config, bgColor)
         val textIsDark = ColorUtils.isColorLight(bgColor)
         bottomNavigationView.itemTextColor = io.legado.app.lib.theme.Selector.colorBuild()
@@ -1145,11 +1145,11 @@ class MainActivity :
      * - 切换为实色模式或标准布局时及时释放采样视图
      */
     private fun applyBottomNavigationShell(config: NavigationBarConfig, bgColor: Int) = binding.run {
-        val floating = config.layoutMode == NavigationBarConfig.LAYOUT_FLOATING
+        val floating = true
         val standard = config.layoutMode == NavigationBarConfig.LAYOUT_STANDARD
-        val horizontalMargin = if (floating) 20.dpToPx() else 0
-        val bottomMargin = if (floating) 10.dpToPx() + bottomNavigationInset else 0
-        val shellHeight = if (floating) 48.dpToPx() else 50.dpToPx() + if (standard) bottomNavigationInset else 0
+        val horizontalMargin = 16.dpToPx()
+        val bottomMargin = 12.dpToPx() + bottomNavigationInset
+        val shellHeight = 58.dpToPx()
         bottomNavigationGlass.layoutParams = (bottomNavigationGlass.layoutParams as FrameLayout.LayoutParams).apply {
             width = ViewGroup.LayoutParams.MATCH_PARENT
             height = shellHeight
@@ -1163,8 +1163,8 @@ class MainActivity :
             setMargins(0, 0, 0, 0)
         }
         bottomNavigationGlass.minimumHeight = shellHeight
-        bottomNavigationView.minimumHeight = if (floating) 48.dpToPx() else 50.dpToPx()
-        bottomNavigationView.itemIconSize = if (floating) 23.dpToPx() else 22.dpToPx()
+        bottomNavigationView.minimumHeight = 58.dpToPx()
+        bottomNavigationView.itemIconSize = 24.dpToPx()
         bottomNavigationView.setPadding(
             if (floating) 6.dpToPx() else 0,
             0,
@@ -1206,7 +1206,7 @@ class MainActivity :
         bottomNavigationView.setBackgroundColor(Color.TRANSPARENT)
         bottomNavigationView.background = Color.TRANSPARENT.toDrawable()
         val liquid = usesRealtimeGlassShell(config)
-        applyBottomNavigationGlassOutline(bottomNavigationGlass, if (floating) 24f.dpToPx() else 0f)
+        applyBottomNavigationGlassOutline(bottomNavigationGlass, 28f.dpToPx())
         if (liquid) {
             // 玻璃/磨砂效果：保留液态玻璃视图，即使不透明度为 0 也能反映页面滑动的折射/模糊效果
             bottomNavigationGlassView.visible()
@@ -1230,6 +1230,12 @@ class MainActivity :
                 themeBottomBarBackground(config, floating, bgColor)
             }
         }
+        bottomNavigationGlassView.invisible()
+        bottomNavigationShellOverlay.background = NightAurora.dockBackground(28f.dpToPx())
+        bottomNavigationView.itemBackground = ContextCompat.getDrawable(this@MainActivity, R.drawable.bg_night_aurora_bnv_item)
+        bottomNavigationView.itemIconTintList = NightAurora.bottomNavIconTint()
+        bottomNavigationView.itemTextColor = NightAurora.bottomNavIconTint()
+        bottomNavigationGlass.post { refreshMainContentBottomPadding() }
     }
 
     /**
@@ -1277,9 +1283,7 @@ class MainActivity :
      * 判定被「整包应用」与「构建 Shell 背景」共用，收敛成一处，避免两条路径的条件漂移
      * 导致同一配置下算出的外观不一致。
      */
-    private fun usesRealtimeGlassShell(config: NavigationBarConfig): Boolean = config.layoutMode != NavigationBarConfig.LAYOUT_STANDARD &&
-        config.effectMode != NavigationBarConfig.EFFECT_SOLID &&
-        DevicePerformanceUtils.supportsRealtimeGlass
+    private fun usesRealtimeGlassShell(config: NavigationBarConfig): Boolean = false
 
     /**
      * 构建底栏 Shell 背景 Drawable，与 [applyBottomNavigationShell] 的落地分支一一对应。
@@ -1574,16 +1578,9 @@ class MainActivity :
     /** 清除选中项的默认背景指示器 */
     private fun applyBottomNavigationSelectedIndicator() = binding.run {
         val iconTint = NightAurora.bottomNavIconTint()
+        bottomNavigationView.itemBackground = ContextCompat.getDrawable(this@MainActivity, R.drawable.bg_night_aurora_bnv_item)
         bottomNavigationView.itemIconTintList = iconTint
         bottomNavigationView.itemTextColor = iconTint
-        val menuView = bottomNavigationView.getChildAt(0) as? ViewGroup ?: return@run
-        for (i in 0 until menuView.childCount) {
-            val child = menuView.getChildAt(i) ?: continue
-            child.background = NightAurora.bottomNavSelectedIndicator(
-                18.dpToPx(), 7.dpToPx(), 4.dpToPx()
-            )
-            child.setPadding(0, 2.dpToPx(), 0, 2.dpToPx())
-        }
     }
 
     /**

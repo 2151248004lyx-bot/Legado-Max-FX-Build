@@ -20,19 +20,32 @@ import io.legado.app.lib.theme.filletBackground
 import splitties.systemservices.windowManager
 
 fun AlertDialog.applyTint(): AlertDialog {
-    window?.setBackgroundDrawable(context.filletBackground)
+    window?.setBackgroundDrawableResource(io.legado.app.R.drawable.bg_night_aurora_dialog)
     val colorStateList = Selector.colorBuild()
         .setDefaultColor(ThemeStore.accentColor(context))
         .setPressedColor(ColorUtils.darkenColor(ThemeStore.accentColor(context)))
         .create()
-    if (getButton(AlertDialog.BUTTON_NEGATIVE) != null) {
-        getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(colorStateList)
+    val auroraDensity = context.resources.displayMetrics.density
+    val auroraPadH = (18 * auroraDensity).toInt()
+    val auroraPadV = (9 * auroraDensity).toInt()
+    val auroraRadius = (20 * auroraDensity).toInt()
+    getButton(AlertDialog.BUTTON_POSITIVE)?.let {
+        it.setTextColor(android.graphics.Color.WHITE)
+        it.background = io.legado.app.ui.widget.NightAurora.solidPill(auroraRadius)
+        it.setPadding(auroraPadH, auroraPadV, auroraPadH, auroraPadV)
+        it.minHeight = (36 * auroraDensity).toInt()
     }
-    if (getButton(AlertDialog.BUTTON_POSITIVE) != null) {
-        getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(colorStateList)
+    getButton(AlertDialog.BUTTON_NEGATIVE)?.let {
+        it.setTextColor(io.legado.app.ui.widget.NightAurora.TEXT_PILL)
+        it.background = io.legado.app.ui.widget.NightAurora.strokePill(auroraRadius)
+        it.setPadding(auroraPadH, auroraPadV, auroraPadH, auroraPadV)
+        it.minHeight = (36 * auroraDensity).toInt()
     }
-    if (getButton(AlertDialog.BUTTON_NEUTRAL) != null) {
-        getButton(AlertDialog.BUTTON_NEUTRAL).setTextColor(colorStateList)
+    getButton(AlertDialog.BUTTON_NEUTRAL)?.let {
+        it.setTextColor(io.legado.app.ui.widget.NightAurora.TEXT_PILL)
+        it.background = io.legado.app.ui.widget.NightAurora.strokePill(auroraRadius)
+        it.setPadding(auroraPadH, auroraPadV, auroraPadH, auroraPadV)
+        it.minHeight = (36 * auroraDensity).toInt()
     }
     window?.decorView?.post {
         listView?.forEach {

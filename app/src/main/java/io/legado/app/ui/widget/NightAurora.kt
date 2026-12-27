@@ -103,6 +103,16 @@ object NightAurora {
             setStroke(2, Color.argb(70, 139, 92, 246))
         }
 
+    fun dockBackground(radiusPx: Float): GradientDrawable =
+        GradientDrawable(
+            GradientDrawable.Orientation.TOP_BOTTOM,
+            intArrayOf(0xF01A2138.toInt(), 0xE8161B30.toInt())
+        ).apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = radiusPx
+            setStroke(2, Color.argb(85, 139, 92, 246))
+        }
+
     /** 底栏选中胶囊：紫青极光渐变托底（内嵌留出左右边距，居中圆润胶囊） */
     fun bottomNavSelectedIndicator(radiusPx: Int, insetHPx: Int, insetVPx: Int): StateListDrawable {
         val selected = InsetDrawable(auroraGradient(radiusPx), insetHPx, insetVPx, insetHPx, insetVPx)
@@ -138,7 +148,7 @@ object NightAurora {
                 gravity = Gravity.CENTER
                 isSingleLine = true
                 setTypeface(null, android.graphics.Typeface.BOLD)
-                val padH = dp(this, 14)
+                val padH = dp(this, 16)
                 val padV = dp(this, 8)
                 setPadding(padH, padV, padH, padV)
                 minWidth = dp(this, 64)
@@ -147,7 +157,7 @@ object NightAurora {
                 val lp = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
-                ).apply { marginEnd = (8 * container.resources.displayMetrics.density).roundToInt() }
+                ).apply { marginEnd = (10 * container.resources.displayMetrics.density).roundToInt() }
                 layoutParams = lp
                 setOnClickListener { onAction(menuId, label) }
             }

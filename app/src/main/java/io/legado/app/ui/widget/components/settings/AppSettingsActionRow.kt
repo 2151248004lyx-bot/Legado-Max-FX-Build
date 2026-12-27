@@ -29,6 +29,10 @@ import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.composePanelShape
 import io.legado.app.ui.theme.pageAccentColor
 import io.legado.app.ui.theme.pageSecondaryTextColor
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.dp
 
 /**
  * 设置面板中的一行：可选图标 + 标题 + 可选副标题 + 可选尾部控件。
@@ -94,18 +98,23 @@ fun AppSettingsActionRow(
             )
     ) {
         if (leadingIconRes != null) {
-            Image(
-                painter = painterResource(leadingIconRes),
-                contentDescription = null,
-                colorFilter = ColorFilter.tint(
-                    // 与旧版设置项一致：行图标用强调色（旧实现见 lib/prefs/Preference.bindView
-                    // 里的 iconView.setColorFilter(context.accentColor)），危险操作行仍走错误色
-                    if (danger) MaterialTheme.colorScheme.error else pageAccentColor()
-                ),
+            androidx.compose.foundation.layout.Box(
                 modifier = Modifier
-                    .size(AppDimens.panelRowIconSize)
+                    .size(36.dp)
                     .align(Alignment.CenterVertically)
-            )
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(androidx.compose.ui.graphics.Color(0x248B5CF6.toInt())),
+                contentAlignment = Alignment.Center
+            ) {
+                Image(
+                    painter = painterResource(leadingIconRes),
+                    contentDescription = null,
+                    colorFilter = ColorFilter.tint(
+                        if (danger) MaterialTheme.colorScheme.error else androidx.compose.ui.graphics.Color(0xFFA78BFA.toInt())
+                    ),
+                    modifier = Modifier.size(20.dp)
+                )
+            }
             Spacer(modifier = Modifier.width(AppDimens.panelRowIconSpacing))
         }
 

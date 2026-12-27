@@ -21,6 +21,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.widget.components.AppBookCover
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.dp
 
 /** 网格书名显示位置：0 封面下方 / 1 不显示 / 2 叠在封面上（与 AppConfig.showBookname 取值一致） */
 private const val SHOW_BOOK_NAME_BELOW = 0
@@ -57,11 +61,15 @@ fun BookshelfGridItem(
     Column(
         modifier = modifier
             .fillMaxWidth()
+            .padding(horizontal = 4.dp, vertical = 5.dp)
+            .clip(RoundedCornerShape(18.dp))
+            .background(Color(0xC41C233A.toInt()))
+            .border(0.8.dp, Color(0x338B5CF6.toInt()), RoundedCornerShape(18.dp))
             .combinedClickable(
                 onClick = { onClick(bookItem) },
                 onLongClick = { onLongClick(bookItem) },
             )
-            .padding(AppDimens.shelfGridItemPadding),
+            .padding(8.dp),
     ) {
         Box {
             AppBookCover(

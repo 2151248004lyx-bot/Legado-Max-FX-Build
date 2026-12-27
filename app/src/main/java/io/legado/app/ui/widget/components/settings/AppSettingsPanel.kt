@@ -15,6 +15,8 @@ import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.composePanelShape
 import io.legado.app.ui.theme.pagePanelContainerColor
 import io.legado.app.ui.theme.pageSecondaryTextColor
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.unit.dp
 
 /**
  * 设置页分组面板：一块圆角卡片，内部按顺序摆放 [AppSettingsActionRow]。
@@ -30,13 +32,13 @@ fun AppSettingsPanel(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val shape = composePanelShape()
+    val shape = RoundedCornerShape(22.dp)
     Column(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(pagePanelContainerColor())
-            .border(AppDimens.dividerThickness, MaterialTheme.colorScheme.outlineVariant, shape),
+            .background(androidx.compose.ui.graphics.Color(0xD91C233A.toInt()))
+            .border(1.dp, androidx.compose.ui.graphics.Color(0x338B5CF6.toInt()), shape),
         content = content
     )
 }
@@ -54,7 +56,7 @@ fun AppSettingsSectionTitle(
     Text(
         text = title,
         style = MaterialTheme.typography.labelLarge,
-        color = pageSecondaryTextColor(),
+        color = androidx.compose.ui.graphics.Color(0xFFA78BFA.toInt()),
         modifier = modifier.padding(
             start = AppDimens.panelRowHorizontalPadding,
             top = AppDimens.panelTitleTopPadding,

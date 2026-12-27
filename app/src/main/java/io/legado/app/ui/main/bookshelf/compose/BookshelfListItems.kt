@@ -30,6 +30,9 @@ import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.composePanelShape
 import io.legado.app.ui.theme.pageSecondaryTextColor
 import io.legado.app.ui.widget.components.AppBookCover
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.font.FontWeight
 
 /**
  * 书架列表条目（标准列表 / 紧凑列表）。
@@ -197,31 +200,20 @@ private fun BookshelfItemContainer(
     onLongClick: () -> Unit,
     content: @Composable RowScope.() -> Unit,
 ) {
-    val background = MaterialTheme.colorScheme.background
-    val shape = composePanelShape()
-    val contrast = if (background.luminance() > 0.5f) Color.Black else Color.White
+    val auroraShape = RoundedCornerShape(20.dp)
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .then(
-                if (displayConfig.showBookBorder) {
-                    Modifier
-                        .clip(shape)
-                        .background(background.copy(alpha = AppDimens.SHELF_ITEM_BORDER_FILL_ALPHA))
-                        .border(
-                            width = AppDimens.shelfItemBorderWidth,
-                            color = lerp(background, contrast, AppDimens.SHELF_ITEM_BORDER_BLEND),
-                            shape = shape,
-                        )
-                } else {
-                    Modifier
-                }
+            .padding(horizontal = 12.dp, vertical = 5.dp)
+            .clip(auroraShape)
+            .background(Color(0xD91C233A.toInt()))
+            .border(
+                width = 1.dp,
+                color = Color(0x3D8B5CF6.toInt()),
+                shape = auroraShape,
             )
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
-            .padding(
-                if (displayConfig.showBookBorder) AppDimens.shelfItemBorderPadding
-                else AppDimens.shelfItemPadding
-            ),
+            .padding(12.dp),
         verticalAlignment = Alignment.Top,
         content = content,
     )
@@ -260,6 +252,7 @@ private fun BookshelfItemTitleRow(
                 .padding(start = AppDimens.shelfTitleStartPadding),
             color = MaterialTheme.colorScheme.onSurface,
             fontSize = SHELF_TITLE_TEXT_SIZE.sp,
+            fontWeight = FontWeight.SemiBold,
             lineHeight = SHELF_TITLE_LINE_HEIGHT.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

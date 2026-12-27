@@ -42,6 +42,7 @@ import io.legado.app.help.book.BookTagMatcher
 import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.pageSecondaryTextColor
 import io.legado.app.utils.getCompatColor
+import androidx.compose.ui.unit.dp
 
 /** 条目文字字号：对齐原 item_bookshelf_* 布局，避免换风格时观感漂移 */
 internal const val SHELF_TITLE_TEXT_SIZE = 16
@@ -194,7 +195,7 @@ internal fun BookshelfReadProgress(
         Box(
             modifier = Modifier
                 .weight(1f)
-                .height(AppDimens.shelfProgressThickness)
+                .height(4.dp)
                 .clip(RoundedCornerShape(AppDimens.shelfProgressThickness))
                 .background(accent.copy(alpha = AppDimens.SHELF_PROGRESS_TRACK_ALPHA))
         ) {
@@ -208,7 +209,7 @@ internal fun BookshelfReadProgress(
         Text(
             text = "${(progress * 100).toInt()}%",
             modifier = Modifier.padding(start = AppDimens.shelfProgressPercentSpacing),
-            color = pageSecondaryTextColor(),
+            color = Color(0xFFA78BFA.toInt()),
             fontSize = SHELF_CHIP_TEXT_SIZE.sp,
             lineHeight = SHELF_CHIP_LINE_HEIGHT.sp,
             maxLines = 1,
@@ -236,28 +237,18 @@ internal fun BookshelfChips(
         chips.forEach { chip ->
             Box(
                 modifier = Modifier
-                    .then(
-                        if (showBorder) {
-                            Modifier
-                                .clip(shape)
-                                .background(MaterialTheme.colorScheme.surfaceVariant)
-                                .border(
-                                    width = AppDimens.shelfTagChipBorderWidth,
-                                    color = pageSecondaryTextColor(),
-                                    shape = shape,
-                                )
-                        } else {
-                            Modifier
-                        }
+                    .clip(CircleShape)
+                    .background(Color(0x2E8B5CF6.toInt()))
+                    .border(
+                        width = 0.6.dp,
+                        color = Color(0x598B5CF6.toInt()),
+                        shape = CircleShape,
                     )
-                    .padding(
-                        horizontal = AppDimens.shelfTagChipPaddingHorizontal,
-                        vertical = AppDimens.shelfTagChipPaddingVertical,
-                    )
+                    .padding(horizontal = 9.dp, vertical = 3.dp)
             ) {
                 Text(
                     text = chip.label(),
-                    color = pageSecondaryTextColor(),
+                    color = Color(0xFFDDD6FE.toInt()),
                     fontSize = SHELF_CHIP_TEXT_SIZE.sp,
                     lineHeight = SHELF_CHIP_LINE_HEIGHT.sp,
                     maxLines = 1,
