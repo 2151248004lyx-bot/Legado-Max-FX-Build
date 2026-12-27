@@ -147,7 +147,7 @@ object NightAurora {
                 val lp = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
-                ).apply { marginEnd = dp(this@NightAurora, 8) }
+                ).apply { marginEnd = (8 * container.resources.displayMetrics.density).roundToInt() }
                 layoutParams = lp
                 setOnClickListener { onAction(menuId, label) }
             }
