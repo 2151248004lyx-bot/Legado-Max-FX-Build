@@ -13,6 +13,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import io.legado.app.R
+import io.legado.app.ui.widget.NightAurora
 import io.legado.app.base.VMBaseActivity
 import io.legado.app.constant.AppLog
 import io.legado.app.data.appDb
@@ -105,8 +106,24 @@ class ReplaceRuleActivity :
         initRecyclerView()
         initSearchView()
         initSelectActionView()
+        setupAuroraQuickBar()
         observeReplaceRuleData()
         observeGroupData()
+    }
+
+    private fun setupAuroraQuickBar() {
+        val items = listOf(
+            Pair(R.id.menu_add_replace_rule, getString(R.string.add_replace_rule)),
+            Pair(R.id.menu_import_local, getString(R.string.import_local)),
+            Pair(R.id.menu_import_onLine, getString(R.string.import_on_line)),
+            Pair(R.id.menu_import_qr, getString(R.string.import_by_qr_code)),
+            Pair(R.id.menu_group_manage, getString(R.string.group_manage))
+        )
+        NightAurora.bindQuickActions(binding.llQuickActions, items) { menuId, label ->
+            val popup = androidx.appcompat.widget.PopupMenu(this, binding.titleBar)
+            val item = popup.menu.add(android.view.Menu.NONE, menuId, 0, label)
+            onCompatOptionsItemSelected(item)
+        }
     }
 
     override fun onCompatCreateOptionsMenu(menu: Menu): Boolean {

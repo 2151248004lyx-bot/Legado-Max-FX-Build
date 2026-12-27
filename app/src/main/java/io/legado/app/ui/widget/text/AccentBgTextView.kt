@@ -31,22 +31,11 @@ class AccentBgTextView @JvmOverloads constructor(
     }
 
     private fun upBackground() {
-        val accentColor = if (isInEditMode) {
-            context.getCompatColor(R.color.accent)
-        } else {
-            ThemeStore.accentColor(context)
-        }
-        background = Selector.shapeBuild()
-            .setCornerRadius(radius)
-            .setDefaultBgColor(accentColor)
-            .setPressedBgColor(ColorUtils.darkenColor(accentColor))
-            .create()
-        setTextColor(
-            if (ColorUtils.isColorLight(accentColor)) {
-                Color.BLACK
-            } else {
-                Color.WHITE
-            }
-        )
+        val r = if (radius < 18.dpToPx()) 20.dpToPx() else radius
+        gravity = android.view.Gravity.CENTER
+        setMinHeight(32.dpToPx())
+        background = io.legado.app.ui.widget.NightAurora.solidPill(r)
+        setTextColor(Color.WHITE)
+        setTypeface(null, android.graphics.Typeface.BOLD)
     }
 }

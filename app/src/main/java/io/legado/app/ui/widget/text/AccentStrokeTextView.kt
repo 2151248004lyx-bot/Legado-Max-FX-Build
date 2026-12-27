@@ -28,33 +28,19 @@ class AccentStrokeTextView(context: Context, attrs: AttributeSet) :
 
     private fun upStyle() {
         val isLight = ColorUtils.isColorLight(context.bottomBackground)
-        val disableColor = if (isBottomBackground) {
-            if (isLight) {
-                context.getCompatColor(R.color.md_light_disabled)
-            } else {
-                context.getCompatColor(R.color.md_dark_disabled)
-            }
-        } else {
-            context.getCompatColor(R.color.disabled)
+        val r = if (radius < 18.dpToPx()) 20.dpToPx() else radius
+        gravity = android.view.Gravity.CENTER
+        minimumHeight = 34.dpToPx()
+        if (paddingLeft < 10.dpToPx()) {
+            setPadding(14.dpToPx(), 6.dpToPx(), 14.dpToPx(), 6.dpToPx())
         }
-        val accentColor = if (isInEditMode) {
-            context.getCompatColor(R.color.accent)
-        } else {
-            ThemeStore.accentColor(context)
-        }
-        background = Selector.shapeBuild()
-            .setCornerRadius(radius)
-            .setStrokeWidth(1.dpToPx())
-            .setDisabledStrokeColor(disableColor)
-            .setDefaultStrokeColor(accentColor)
-            .setPressedBgColor(context.getCompatColor(R.color.transparent30))
-            .create()
+        background = io.legado.app.ui.widget.NightAurora.strokePill(r)
+        val textColor = if (isLight) 0xFF7C3AED.toInt() else io.legado.app.ui.widget.NightAurora.TEXT_PILL
         setTextColor(
             Selector.colorBuild()
-                .setDefaultColor(accentColor)
-                .setDisabledColor(disableColor)
+                .setDefaultColor(textColor)
+                .setDisabledColor(context.getCompatColor(R.color.disabled))
                 .create()
         )
     }
-
 }

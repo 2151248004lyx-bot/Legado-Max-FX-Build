@@ -20,7 +20,14 @@ class ThemeSwitch(context: Context, attrs: AttributeSet) : SwitchCompat(context,
 
     init {
         if (!isInEditMode) {
-            applyTint(context.accentColor)
+            trackTintList = android.content.res.ColorStateList(
+                arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
+                intArrayOf(0xFF8B5CF6.toInt(), 0xFF3A4466.toInt())
+            )
+            thumbTintList = android.content.res.ColorStateList(
+                arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
+                intArrayOf(0xFFFFFFFF.toInt(), 0xFFCBD5E1.toInt())
+            )
         }
     }
 

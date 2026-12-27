@@ -21,6 +21,7 @@ import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.snackbar.Snackbar
 import io.legado.app.R
+import io.legado.app.ui.widget.NightAurora
 import io.legado.app.base.VMBaseActivity
 import io.legado.app.constant.AppLog
 import io.legado.app.constant.EventBus
@@ -168,9 +169,26 @@ class BookSourceActivity :
         upBookSource()
         initLiveDataGroup()
         initSelectActionBar()
+        setupAuroraQuickBar()
         resumeCheckSource()
         if (!LocalConfig.bookSourcesHelpVersionIsLast) {
             showHelp("SourceMBookHelp")
+        }
+    }
+
+    private fun setupAuroraQuickBar() {
+        val items = listOf(
+            Pair(R.id.menu_add_book_source, getString(R.string.add_book_source)),
+            Pair(R.id.menu_import_local, getString(R.string.import_local)),
+            Pair(R.id.menu_import_onLine, getString(R.string.import_on_line)),
+            Pair(R.id.menu_import_qr, getString(R.string.import_by_qr_code)),
+            Pair(R.id.menu_group_manage, getString(R.string.group_manage)),
+            Pair(R.id.menu_group_sources_by_domain, "域名分组")
+        )
+        NightAurora.bindQuickActions(binding.llQuickActions, items) { menuId, label ->
+            val popup = androidx.appcompat.widget.PopupMenu(this, binding.titleBar)
+            val item = popup.menu.add(android.view.Menu.NONE, menuId, 0, label)
+            onCompatOptionsItemSelected(item)
         }
     }
 

@@ -75,6 +75,7 @@ import io.legado.app.ui.main.explore.ExploreFragment
 import io.legado.app.ui.main.homepage.HomepageFragment
 import io.legado.app.ui.main.my.MyFragment
 import io.legado.app.ui.main.rss.RssFragment
+import io.legado.app.ui.widget.NightAurora
 import io.legado.app.ui.widget.StableLiquidGlassView
 import io.legado.app.ui.widget.dialog.TextDialog
 import io.legado.app.ui.widget.text.BadgeView
@@ -1126,12 +1127,12 @@ class MainActivity :
     }
 
     /** 解析底栏边框颜色 */
-    private fun resolveBottomNavigationBorderColor(config: NavigationBarConfig): Int? = config.borderColor?.let {
-        if (Color.alpha(it) == 0) {
-            Color.TRANSPARENT
-        } else {
-            ColorUtils.withAlpha(it, config.borderAlpha.coerceIn(0, 100) / 100f)
+        private fun resolveBottomNavigationBorderColor(config: NavigationBarConfig): Int? {
+        val custom = config.borderColor?.let {
+            if (Color.alpha(it) == 0) null
+            else ColorUtils.withAlpha(it, config.borderAlpha.coerceIn(0, 100) / 100f)
         }
+        return custom ?: Color.argb(105, 139, 92, 246)
     }
 
     /**
@@ -1572,13 +1573,16 @@ class MainActivity :
 
     /** 清除选中项的默认背景指示器 */
     private fun applyBottomNavigationSelectedIndicator() = binding.run {
+        val iconTint = NightAurora.bottomNavIconTint()
+        bottomNavigationView.itemIconTintList = iconTint
+        bottomNavigationView.itemTextColor = iconTint
         val menuView = bottomNavigationView.getChildAt(0) as? ViewGroup ?: return@run
-        val visibleItems = NavigationBarConfig.items
-            .filter { bottomNavigationView.menu.findItem(it.menuId)?.isVisible == true }
-        visibleItems.forEachIndexed { index, _ ->
-            val child = menuView.getChildAt(index) ?: return@forEachIndexed
-            child.background = Color.TRANSPARENT.toDrawable()
-            child.setPadding(0, 3.dpToPx(), 0, 3.dpToPx())
+        for (i in 0 until menuView.childCount) {
+            val child = menuView.getChildAt(i) ?: continue
+            child.background = NightAurora.bottomNavSelectedIndicator(
+                18.dpToPx(), 7.dpToPx(), 4.dpToPx()
+            )
+            child.setPadding(0, 2.dpToPx(), 0, 2.dpToPx())
         }
     }
 

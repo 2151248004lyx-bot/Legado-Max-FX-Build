@@ -99,7 +99,7 @@ class BookSourceAdapter(
     ) {
         binding.run {
             if (payloads.isEmpty()) {
-                root.setBackgroundColor(ColorUtils.withAlpha(context.backgroundColor, 0.5f))
+                root.background = io.legado.app.ui.widget.NightAurora.cardBackground((20 * context.resources.displayMetrics.density).toInt())
                 upNameGroup(binding, item)
                 swtEnabled.isChecked = item.enabled
                 cbBookSource.isChecked = selected.contains(item)

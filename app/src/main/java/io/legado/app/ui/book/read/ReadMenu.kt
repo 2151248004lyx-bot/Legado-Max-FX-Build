@@ -220,18 +220,23 @@ class ReadMenu @JvmOverloads constructor(
             titleBar.setBackgroundResource(R.drawable.bg_eink_border_bottom)
             llBottomBg.setBackgroundResource(R.drawable.bg_eink_border_top)
         } else {
-            llBottomBg.setBackgroundColor(bgColor)
+            llBottomBg.background = io.legado.app.ui.widget.NightAurora.bottomPanelBackground(28f.dpToPx())
         }
-        fabSearch.backgroundTintList = bottomBackgroundList
-        fabSearch.setColorFilter(textColor)
-        fabAutoPage.backgroundTintList = bottomBackgroundList
-        fabAutoPage.setColorFilter(textColor)
-        fabReplaceRule.backgroundTintList = bottomBackgroundList
-        fabReplaceRule.setColorFilter(textColor)
-        fabNightTheme.backgroundTintList = bottomBackgroundList
-        fabNightTheme.setColorFilter(textColor)
-        tvPre.setTextColor(textColor)
-        tvNext.setTextColor(textColor)
+        val auroraPillBg = android.content.res.ColorStateList.valueOf(io.legado.app.ui.widget.NightAurora.FAB_BG)
+        val auroraPillIcon = io.legado.app.ui.widget.NightAurora.TEXT_PILL
+        fabSearch.backgroundTintList = auroraPillBg
+        fabSearch.setColorFilter(auroraPillIcon)
+        fabAutoPage.backgroundTintList = auroraPillBg
+        fabAutoPage.setColorFilter(auroraPillIcon)
+        fabReplaceRule.backgroundTintList = android.content.res.ColorStateList.valueOf(io.legado.app.ui.widget.NightAurora.PURPLE)
+        fabReplaceRule.setColorFilter(android.graphics.Color.WHITE)
+        fabReplaceRule.elevation = 8f.dpToPx()
+        fabNightTheme.backgroundTintList = auroraPillBg
+        fabNightTheme.setColorFilter(auroraPillIcon)
+        tvPre.background = io.legado.app.ui.widget.NightAurora.strokePill(18.dpToPx())
+        tvNext.background = io.legado.app.ui.widget.NightAurora.strokePill(18.dpToPx())
+        tvPre.setTextColor(io.legado.app.ui.widget.NightAurora.TEXT_PILL)
+        tvNext.setTextColor(io.legado.app.ui.widget.NightAurora.TEXT_PILL)
         ivCatalog.setColorFilter(textColor, PorterDuff.Mode.SRC_IN)
         tvCatalog.setTextColor(textColor)
         ivReadAloud.setColorFilter(textColor, PorterDuff.Mode.SRC_IN)
@@ -733,7 +738,7 @@ class ReadMenu @JvmOverloads constructor(
             fabAutoPage.setImageResource(R.drawable.ic_auto_page)
             fabAutoPage.contentDescription = context.getString(R.string.auto_next_page)
         }
-        fabAutoPage.setColorFilter(textColor)
+        fabAutoPage.setColorFilter(io.legado.app.ui.widget.NightAurora.TEXT_PILL)
     }
 
     private fun upBrightnessVwPos() {

@@ -45,6 +45,7 @@ import io.legado.app.help.config.AppConfig
 import io.legado.app.help.config.NavigationBarConfig
 import io.legado.app.help.config.ReadBookConfig
 import io.legado.app.help.config.ThemeConfig.applyDayNightInit
+import io.legado.app.ui.widget.NightAurora
 import io.legado.app.help.config.ThemeConfig.applyTheme
 import io.legado.app.help.config.ThemeConfig.consumeNightModeEcho
 import io.legado.app.help.config.ThemeConfig.notifyRecreate
@@ -90,6 +91,7 @@ class App : Application() {
         // 初始化 Timber 日志框架
         TimberLog.init(this, isDebuggable)
         oldConfig = Configuration(resources.configuration)
+        NightAurora.ensureDefaultAuroraTheme(this)
         applyDayNightInit(this)
         LauncherIconHelp.fixLauncherIconPref()
         AppConfig.migrateClipboardImportMode()
