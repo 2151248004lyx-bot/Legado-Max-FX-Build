@@ -44,7 +44,7 @@ jobs:
           retention-days: 7
 
       - name: Create GitHub Release with APKs
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: max-fx-coexist-v${{ github.run_number }}
           name: 阅读 Plus 共存测试版 v${{ github.run_number }}
